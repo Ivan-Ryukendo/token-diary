@@ -46,7 +46,7 @@ SQL (D1 / SQLite, no ORM):
 |---|---|---|---|
 | H1 | Keys ever pasted into a chat, ticket or message rotated | n/a (no keys yet) | 2026-12-04 |
 | H2 | Spending caps or budget alerts on every paid service | n/a (Cloudflare free tier, no card) | 2026-12-04 |
-| H3 | Repo visibility known; any pushed secret revoked | done (public; nothing pushed yet) | 2026-12-04 |
+| H3 | Repo visibility known; any pushed secret revoked | done (public, pushed 2026-12-04 after a personal-data scrub: author email set to the GitHub noreply address, personal notes kept in gitignored `docs/private/`; secret scan clean) | 2026-12-04 |
 | H4 | 2FA on every dashboard | done (confirmed by the owner; details private) | 2026-12-04 |
 
 ## Incident plan
