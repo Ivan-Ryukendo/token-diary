@@ -24,5 +24,5 @@ Every step that changes a live system asks the user first.
 - Migrations: forward-only. Write a new fixing migration; D1 Time Travel can restore the DB to a timestamp (free tier: 7 days).
 
 ## Secrets
-- `DASHBOARD_PASSWORD`, `SESSION_SECRET`: Worker secrets (`wrangler secret put` or Cloudflare UI); locally in `.dev.vars` (gitignored).
+- `ADMIN_PASSWORD`, `SESSION_SECRET`: Worker secrets (`wrangler secret put` or Cloudflare UI); locally in `.dev.vars` (gitignored).
 - Device token: agent config file on each PC.

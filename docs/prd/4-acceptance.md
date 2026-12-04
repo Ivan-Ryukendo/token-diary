@@ -11,4 +11,7 @@ Agreed (user, 2026-12-04):
 7. Revoking a device makes its next ingest fail with 401.
 8. Rainmeter skin shows active devices and limit % using a widget key.
 9. Win/macOS/Linux binaries download from GitHub Releases and run `setup`.
-10. `psgs audit` done (or waived by the user) before the first public release.
+10. Two people on one PC with separate OS logins are attributed separately; `whoami` switches attribution on a shared login.
+11. In private mode, a member sees team limits and who's active, but not other people's sessions (enforced by the API, not only hidden in the UI). Transparent mode shows all.
+12. Filters (harness/provider/model/device/person/account) change every chart and table consistently.
+13. `psgs audit` done (or waived by the user) before the first public release.

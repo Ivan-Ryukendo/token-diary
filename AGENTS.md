@@ -1,6 +1,6 @@
 # token-diary
 
-A free, self-hosted tracker that lets one household see who is using its shared AI coding subscription right now, how much of the 5-hour and weekly limit is left, and which device used what. It covers Claude Code, Codex, OpenCode, Kilo Code and Pi. Each household deploys its own Cloudflare Worker + D1 with one button and runs a tiny Rust agent on each PC. It is a public, MIT community project. First release: v1 (P1), with no deadline.
+A free, self-hosted tracker that lets a household or small team see who is using its shared AI coding subscriptions right now, how much of each account's 5-hour and weekly limit is left, and which person and device used what. It covers Claude Code, Codex, OpenCode, Kilo Code and Pi. Each household or team deploys its own Cloudflare Worker + D1 with one button and runs a tiny Rust agent on each PC (one per OS login). It is a public, MIT community project. First release: v1 (P1), with no deadline.
 
 **Every session:** read `docs/ARCHITECTURE-ESSENTIALS.md` (rules), then `docs/PROGRESS.md` (status). Update PROGRESS before you finish. Team, models, checks and workflow: `docs/TEAM.md`. To plan or build: run the `psgs` skill.
 
@@ -9,7 +9,7 @@ TypeScript · Hono · Cloudflare Workers + D1 (plain SQL, wrangler migrations) �
 
 ## Architecture
 - Agent → Worker is the only data path. The agent reads local logs, sends batches to `POST /api/ingest`, and never sends OAuth tokens, API keys or prompt text.
-- One deployment = one household. There is no shared central server and no telemetry to the project, ever.
+- One deployment = one household or team. There is no shared central server and no telemetry to the project, ever.
 - The Worker enforces all auth: a device token (hashed in D1) for ingest, a signed session cookie (one shared dashboard password) for the dashboard, and a read-only widget key for widgets.
 - Usage is recorded as tool × model provider × model per message. It is idempotent: each event has a dedupe key, so re-sending is harmless.
 - Limits are stored per account. Claude limits come from the undocumented OAuth usage endpoint, polled at most every 5 min, with a token-based estimate as fallback. Codex limits come from its logs.
