@@ -1,6 +1,6 @@
 # Task 01: Repo scaffold + CI (2026-12-04)
 
-Branch `feat/01-repo-scaffold` from `feat/02-skills`, built in worktree `../token-diary-wt01` while task 04 runs (user, 2026-12-04). Status: in progress.
+Branch `feat/01-repo-scaffold` from `feat/02-skills`, built in worktree `../token-diary-wt01` while task 04 runs (user, 2026-12-04). Status: done (2026-12-04), committed locally, not pushed.
 Rules: `docs/ARCHITECTURE-ESSENTIALS.md` and `docs/TEAM.md` hard stops apply.
 
 ## Decisions (user, 2026-12-04)
@@ -44,7 +44,7 @@ Production or shared-data change, push or PR, security or data-loss finding, gat
 - Checklist areas touched: supply chain, CI secrets.
 - Sensitive paths changed: `server/wrangler.jsonc`, `.github/workflows/**`, `.dev.vars.example`.
 - Audit suggested after this task: no.
-- Review summary: dependency audit, 11 High (dev-only). Fix round approved (Q46).
+- Review summary: dependency audit, 11 High (dev-only) → 0 after the Q46 fix. Opus review: 0 Critical/High/Medium, 3 Low (all fixed), 11 Info.
 
 ## Repeat on each environment
 | Step | Environment | Done |
