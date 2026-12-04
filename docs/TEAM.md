@@ -47,6 +47,9 @@ strict (user, 2026-12-04). Web reads with oc: no (user, 2026-12-04, Q43: its hel
 - Commit locally at each passing gate. Ask before push or PR. Never merge. Never push to `main`.
 
 ## Project hard stops
+- No personal data on GitHub (user, 2026-12-04): commits use the noreply address `107222682+Ivan-Ryukendo@users.noreply.github.com` (set in this repo's git config); never commit real emails, names, family details, account or login details, or local paths with the OS username. Personal notes live in gitignored `docs/private/`. Scan before every push.
+- Nothing is installed on the C: drive (user, 2026-12-04). Rust: `RUSTUP_HOME`/`CARGO_HOME` = `<repo>/.tools/rustup|cargo`. pnpm: `store-dir`/`cache-dir` in `.npmrc` inside the repo. wrangler: `XDG_CONFIG_HOME`, `WRANGLER_LOG_PATH` in `<repo>/.tools/`, metrics off. Worktrees under `<repo>/.worktrees/`. All gitignored.
+- Local Windows Rust builds use the `x86_64-pc-windows-gnu` toolchain + portable w64devkit 2.11.0 (GCC 16.2, sha256 54c2bb99…, unpacked with 7-Zip into `.tools/w64devkit`), because MSVC Build Tools would install on C: (user, 2026-12-04, Q45). Every lane runs `. "<repo>/.tools/env.sh"` first (sets RUSTUP_HOME, CARGO_HOME, PATH, wrangler vars). CI and release builds still use MSVC on GitHub runners.
 - The agent never sends OAuth tokens, API keys or full prompt text off the PC.
 - Tests use fixture logs only; never read a real `~/.claude`, `~/.codex`, OpenCode/Kilo/Pi dirs in tests or lanes.
 - The Claude usage endpoint is polled at most every 5 min.

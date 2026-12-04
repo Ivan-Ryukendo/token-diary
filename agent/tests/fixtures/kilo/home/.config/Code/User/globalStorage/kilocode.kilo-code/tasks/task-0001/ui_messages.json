@@ -1,0 +1,8 @@
+[
+  { "ts": 1765400000000, "type": "say", "say": "text", "text": "Rename the config loader and update all of its callers in the project. CANARY-PROMPT-kilo-legacy-0001" },
+  { "ts": 1765400001000, "type": "say", "say": "api_req_started", "text": "{\"apiProtocol\":\"anthropic\"}" },
+  { "ts": 1765400002000, "type": "say", "say": "api_req_started", "text": "{\"request\":\"CANARY-PROMPT-kilo-legacy-request-0001\",\"tokensIn\":1200,\"tokensOut\":340,\"cacheWrites\":500,\"cacheReads\":3000,\"cost\":0.0111,\"inferenceProvider\":\"anthropic\",\"apiProtocol\":\"anthropic\"}" },
+  { "ts": 1765400003000, "type": "say", "say": "text", "text": "CANARY-OUTPUT-kilo-legacy-0001" },
+  { "ts": 1765400004000, "type": "say", "say": "condense_context", "contextCondense": { "cost": 0.002, "prevContextTokens": 90000, "newContextTokens": 12000, "summary": "CANARY-OUTPUT-kilo-legacy-condense-0001" } },
+  { "ts": 1765400005000, "type": "say", "say": "api_req_started", "partial": true, "text": "{\"tokensIn\":50,\"tokensOut\":3,\"apiProtocol\":\"anthropic\"}" }
+]

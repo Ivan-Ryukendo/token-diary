@@ -1,0 +1,11 @@
+{
+  "id": "msg_v1a0001",
+  "sessionID": "ses_v1a",
+  "role": "assistant",
+  "time": { "created": 1765100000000 },
+  "modelID": "claude-sonnet-x-example",
+  "providerID": "anthropic",
+  "path": { "cwd": "/home/alex/demo-app", "root": "/home/alex/demo-app" },
+  "cost": 0,
+  "tokens": { "input": 2000, "output": 10, "reasoning": 0, "cache": { "read": 5000, "write": 1000 } }
+}

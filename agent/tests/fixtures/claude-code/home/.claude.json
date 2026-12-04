@@ -1,0 +1,18 @@
+{
+  "oauthAccount": {
+    "accountUuid": "00000000-0000-4000-8000-00000000a001",
+    "emailAddress": "alex@example.com",
+    "displayName": "Alex",
+    "organizationType": "claude_max",
+    "organizationRateLimitTier": "default_claude_max_20x"
+  },
+  "cachedUsageUtilization": {
+    "fetchedAtMs": 1767607200000,
+    "accountUuid": "00000000-0000-4000-8000-00000000a001",
+    "utilization": {
+      "five_hour": { "utilization": 42.0, "resets_at": "2026-01-05T14:00:00.000Z" },
+      "seven_day": { "utilization": 17.5, "resets_at": "2026-01-09T08:00:00.000Z" },
+      "seven_day_opus": null
+    }
+  }
+}
