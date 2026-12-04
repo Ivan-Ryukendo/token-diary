@@ -1,0 +1,3 @@
+# Copy to .dev.vars (gitignored) for local `pnpm dev`. Never commit real values.
+ADMIN_PASSWORD=
+SESSION_SECRET=

@@ -18,5 +18,11 @@ target/
 # symlink to .agents/skills (git on Windows copies it)
 .claude/skills/
 
+# local toolchains and caches (user rule: nothing on C:)
+.tools/
+.pnpm-store/
+.pnpm-cache/
+.worktrees/
+
 # personal notes (never published)
 docs/private/

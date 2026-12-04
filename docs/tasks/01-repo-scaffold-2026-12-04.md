@@ -1,6 +1,6 @@
 # Task 01: Repo scaffold + CI (2026-12-04)
 
-Branch `feat/01-repo-scaffold` from `main`. Status: approved (user, 2026-12-04, Wave 0 "Go"). Branch from the previous Wave 0 branch.
+Branch `feat/01-repo-scaffold` from `feat/02-skills`, built in worktree `../token-diary-wt01` while task 04 runs (user, 2026-12-04). Status: in progress.
 Rules: `docs/ARCHITECTURE-ESSENTIALS.md` and `docs/TEAM.md` hard stops apply.
 
 ## Decisions (user, 2026-12-04)
@@ -12,9 +12,11 @@ Rules: `docs/ARCHITECTURE-ESSENTIALS.md` and `docs/TEAM.md` hard stops apply.
 5. TS lint + format: Biome (user, 2026-12-04, Q39).
 6. Rust toolchain pinned to 1.100.1 in `rust-toolchain.toml`; rustup downloads it on first build (user, 2026-12-04, Q40).
 
-## Proposed dependencies (exact pins, newest release published on or before 2026-11-27; awaiting user yes)
-server (dev unless noted): hono 4.13.23 (runtime) · react 19.1.10, react-dom 19.1.10 (runtime) · wrangler 4.168.0 · @cloudflare/vite-plugin 1.70.2 · @cloudflare/workers-types 5.20261125.1 · @cloudflare/vitest-pool-workers 0.23.0 · vitest 4.1.12 (pool-workers needs ^4.1; 5.x not supported yet) · typescript 7.0.2 · @biomejs/biome 2.6.9 · vite 8.4.0 · @vitejs/plugin-react 6.3.0 · @types/react 19.3.3 · @types/react-dom 19.3.0.
+## Dependencies (exact pins, newest release published on or before 2026-11-27; approved by user 2026-12-04, Q44)
+server (dev unless noted): hono 4.13.23 (runtime) · react 19.1.10, react-dom 19.1.10 (runtime) · wrangler 4.168.0 · @cloudflare/vite-plugin 1.70.2 · @cloudflare/workers-types 5.20261125.1 · @cloudflare/vitest-plugin 1.9.2 (replaces deprecated vitest-pool-workers; Q46) · pnpm override ws 8.23.0 (Q46) · vitest 4.1.12 · typescript 7.0.2 · @biomejs/biome 2.6.9 · vite 8.4.0 · @vitejs/plugin-react 6.3.0 · @types/react 19.3.3 · @types/react-dom 19.3.0.
 agent (crates): clap 4.6.10 (derive) · serde 1.0.229 (derive) · serde_json 1.0.154 · ureq 3.5.2 · notify 9.0.0 (MSRV 1.91) · rusqlite 0.43.0 (bundled, MSRV 1.89). All build on the 1.100.1 pin. Task 01 only adds clap; the rest arrive with the task that first uses them.
+7. Local Windows builds use the gnu toolchain + portable w64devkit in `.tools/` (user, 2026-12-04, Q45).
+8. Gate audit found 11 High advisories, all in dev-only tools (miniflare). Fix: swap the deprecated `@cloudflare/vitest-pool-workers` for `@cloudflare/vitest-plugin` 1.9.2, plus pnpm overrides for any leftover patched versions (user, 2026-12-04, Q46).
 
 ## Phases
 | Phase | Goal | Sides | Shippable alone? |
@@ -42,7 +44,7 @@ Production or shared-data change, push or PR, security or data-loss finding, gat
 - Checklist areas touched: supply chain, CI secrets.
 - Sensitive paths changed: `server/wrangler.jsonc`, `.github/workflows/**`, `.dev.vars.example`.
 - Audit suggested after this task: no.
-- Review summary: —
+- Review summary: dependency audit, 11 High (dev-only). Fix round approved (Q46).
 
 ## Repeat on each environment
 | Step | Environment | Done |
@@ -55,8 +57,27 @@ Asked: no (no UI beyond a placeholder page).
 ## Contract
 ### Phase 1
 - `GET /api/health` → `200 {"ok":true,"version":string}`; unauthenticated; the only public route so far.
+- `server/src/index.ts`: default export Hono `app`; `export type Env = { DB: D1Database }` (binding `DB`, also declared on `Cloudflare.Env` in `src/env.d.ts`).
+- Static assets: Vite build of `server/web/` (`web/dist/client`), SPA fallback; `run_worker_first: ["/api/*"]`.
+- Scripts: `dev`, `build`, `test`, `typecheck`, `lint`, `format`, `db:migrate:local`.
+
+### Phase 2
+- `token-diary --version` → prints `token-diary <version>`, exit 0.
+- `token-diary status` → prints `token-diary <version>: not paired`, exit 0 (stub).
+- No subcommand or unknown one → clap usage error, exit 2.
+
+### Phase 3
+- `.github/workflows/ci.yml` (workflow `ci`, push + pull_request, `permissions: contents: read`, no secrets): job `server` (ubuntu, Node 22, pnpm from `packageManager`: install --frozen-lockfile, typecheck, lint, test, build); job `agent` (matrix ubuntu/windows/macos; toolchain from rust-toolchain.toml: fmt --check, clippy -D warnings, test, build).
+- `LICENSE`: MIT, 2026, token-diary contributors.
 
 ## Status
+- B2 (2026-12-04): agent/ files written (Cargo.toml clap =4.6.10, edition 2024, release size profile, rust-toolchain 1.100.1, src/main.rs, tests/cli.rs). `cargo fmt --check` passes.
+- B2 BLOCKED: clippy/test/build fail at link step — no MSVC linker (VS Build Tools + Windows SDK not installed); Git Bash's coreutils `link` shadows link.exe. Needs user decision.
+
+- B1 (2026-12-04): server/ done; typecheck, lint, test (1 passed), build pass. Builds allowed: esbuild, workerd. pnpm store/cache inside worktree via server/.npmrc.
+- B1 fix (Q46): @cloudflare/vitest-plugin 1.9.2, compatibility_date 2026-11-25, override ws 8.23.0; `pnpm audit` 0 at any severity; all 4 checks pass.
+- B3 (2026-12-04): ci.yml + LICENSE written; YAML parses, all actions SHA-pinned (checkout v7.0.1, setup-node v7.1.0, cache v6.1.0, pnpm/action-setup v6.1.1), no secrets. actionlint not installed; workflow not run yet.
+- B3 risk: agent job relies on runner rustup ≥1.28 (`rustup toolchain install` reads rust-toolchain.toml); first CI run is the real check.
 
 ## Not in scope
 - D1 schema (05), auth (06), real dashboard (12), release workflow (14).
