@@ -6,7 +6,7 @@ Who builds what, in which order. One card per task in `tasks/`. Status lives in 
 |---|---|---|---|---|
 | 01 | `tasks/01-repo-scaffold-2026-12-04.md` | 0 | none | [ ] |
 | 02 | `tasks/02-skills-vetting-2026-12-04.md` | 0 | none | [ ] |
-| 03 | `tasks/03-ui-mockups-2026-12-04.md` | 0 | 02 (prototype skill, optional) | [ ] |
+| 03 | `tasks/03-ui-mockups-2026-12-04.md` | 0 | 02 (prototype skill, optional) | [x] |
 | 04 | `tasks/04-provider-formats-2026-12-04.md` | 0 | none | [ ] |
 | 05 | D1 schema + migrations | 1 | 01, 04 | [ ] |
 | 06 | Auth: login, pairing, device tokens, widget keys | 1 | 05 | [ ] |
