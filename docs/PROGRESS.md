@@ -2,7 +2,7 @@
 
 Status only, never a rule. Strict token mode: keep under ~5 KB; move older entries to `archive/PROGRESS-<date>.md`.
 
-Active task: none
+Active task: docs/tasks/03-ui-mockups-2026-12-04.md (phase 1)
 
 ## Now
 Setup complete (2026-12-04): docs written, git initialised on `main`, no code yet. Next: Wave 0 (tasks 01–04) after the user says go. Blockers: none.

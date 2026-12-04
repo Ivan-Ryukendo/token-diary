@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en" data-style="a" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>token-diary mockups</title>
+<meta name="description" content="Task 03 UI mockups for token-diary: 3 styles x 4 screens, fake household data.">
+<style>
+/* ============================================================
+   TOKENS. One set per style; these map 1:1 to DESIGN.md tokens.
+   ============================================================ */
+[data-style="a"] {
+  /* A: Calm dark, data-dense (dark mode default) */
+  --bg:#0c0d10; --surface:#14161a; --surface-2:#1b1e23; --border:#2a2e35; --track:#262a31;
+  --fg:#e9eaee; --muted:#a0a5ae;
+  --accent:#82b6ff; --accent-fg:#0c0d10; --accent-soft:#172538;
+  --active:#46d49a; --active-soft:#12291f;
+  --warn:#f2b65a; --warn-soft:#2e2410;
+  --danger:#ff8a8a; --danger-soft:#341a1c;
+  --s1:#82b6ff; --s2:#46d49a; --s3:#f2b65a; --s4:#d6a2f7; --s5:#ff8a8a;
+  --radius:8px; --radius-sm:5px; --radius-pill:999px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --fs-xs:11px; --fs-sm:12px; --fs-md:13.5px; --fs-lg:15px; --fs-xl:20px; --fs-2xl:26px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
+  --font-num: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --shadow: none;
+  --focus:#82b6ff;
+}
+[data-style="a"][data-mode="light"] {
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --border:#dfe2e7; --track:#e4e7ec;
+  --fg:#14161a; --muted:#596070;
+  --accent:#1d5bd6; --accent-fg:#ffffff; --accent-soft:#e6eefc;
+  --active:#0b7a4b; --active-soft:#e3f5ec;
+  --warn:#9a5800; --warn-soft:#fdf1dc;
+  --danger:#c42b2b; --danger-soft:#fde7e7;
+  --s1:#2f6fe4; --s2:#0f8a5c; --s3:#b7791f; --s4:#8b4fd1; --s5:#d23c3c;
+  --focus:#1d5bd6;
+}
+[data-style="b"] {
+  /* B: Minimal light, very readable for non-technical family */
+  --bg:#f5f6f8; --surface:#ffffff; --surface-2:#f0f2f5; --border:#e3e6eb; --track:#e9ecf0;
+  --fg:#1b2230; --muted:#566070;
+  --accent:#1d6b60; --accent-fg:#ffffff; --accent-soft:#e3f0ee;
+  --active:#17734a; --active-soft:#e5f3ec;
+  --warn:#94560a; --warn-soft:#fbf0de;
+  --danger:#b42318; --danger-soft:#fdeceb;
+  --s1:#1d6b60; --s2:#4f78c4; --s3:#b7791f; --s4:#8a63c0; --s5:#c2575a;
+  --radius:16px; --radius-sm:10px; --radius-pill:999px;
+  --sp-1:6px; --sp-2:10px; --sp-3:16px; --sp-4:22px; --sp-5:32px; --sp-6:48px;
+  --fs-xs:13px; --fs-sm:14px; --fs-md:16px; --fs-lg:18px; --fs-xl:22px; --fs-2xl:34px;
+  --font: "Segoe UI Variable Display", "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-num: "Segoe UI Variable Display", "SF Pro Display", system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(27,34,48,.04), 0 8px 24px -12px rgba(27,34,48,.10);
+  --focus:#1d6b60;
+}
+[data-style="c"] {
+  /* C: Playful warm. Rounded, friendly, emoji presence */
+  --bg:#fff4e6; --surface:#fffaf3; --surface-2:#ffeedb; --border:#f1d9bd; --track:#f6e3cc;
+  --fg:#2a1a10; --muted:#6b4f3c;
+  --accent:#c2410c; --accent-fg:#ffffff; --accent-soft:#ffece0;
+  --active:#17692e; --active-soft:#e2f4e2;
+  --warn:#9c4f00; --warn-soft:#ffe9c7;
+  --danger:#b3261e; --danger-soft:#ffe3df;
+  --s1:#e8590c; --s2:#2b8a3e; --s3:#1c6fc2; --s4:#c2255c; --s5:#8f5a00;
+  --tint-1:#ffe3cf; --tint-2:#dff1dc; --tint-3:#dfeafb;
+  --radius:24px; --radius-sm:14px; --radius-pill:999px;
+  --sp-1:6px; --sp-2:10px; --sp-3:14px; --sp-4:20px; --sp-5:28px; --sp-6:40px;
+  --fs-xs:12.5px; --fs-sm:14px; --fs-md:15.5px; --fs-lg:18px; --fs-xl:22px; --fs-2xl:30px;
+  --font: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", "Segoe UI Variable Display", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI Variable Display", system-ui, sans-serif;
+  --shadow: 0 2px 0 rgba(120,70,20,.08), 0 12px 28px -16px rgba(120,70,20,.30);
+  --focus:#c2410c;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-size: var(--fs-md); line-height: 1.5;
+  min-height: 100dvh;
+}
+h1, h2, h3, p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 300; background: var(--surface); color: var(--fg); padding: 12px 16px; border-radius: 8px; }
+.skip:focus { top: 8px; }
+
+/* ============================================================
+   MOCKUP SWITCHER (neutral chrome, not part of the product)
+   ============================================================ */
+.mk {
+  position: fixed; inset: 0 0 auto 0; z-index: 200;
+  background: #17181b; color: #f2f3f5; border-bottom: 1px solid #34363c;
+  font: 13px/1.3 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 6px 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+}
+.mk-tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #c9ccd2; font-weight: 700; }
+.mk-group { display: flex; align-items: center; gap: 6px; }
+.mk-label { color: #c9ccd2; font-size: 12px; }
+.mk-seg { display: flex; background: #23252a; border-radius: 8px; padding: 2px; }
+.mk-seg button {
+  min-height: 40px; min-width: 44px; padding: 0 10px; border: 0; border-radius: 6px;
+  background: transparent; color: #e3e5e9; font-weight: 600;
+}
+.mk-seg button[aria-pressed="true"] { background: #f2f3f5; color: #17181b; }
+.mk-seg button:focus-visible, .mk select:focus-visible { outline: 2px solid #8fc1ff; outline-offset: 1px; }
+.mk select { min-height: 44px; background: #23252a; color: #f2f3f5; border: 1px solid #3a3d44; border-radius: 8px; padding: 0 8px; }
+.mk-screens { flex: 1 1 100%; }
+.mk-screens .mk-seg { width: 100%; }
+.mk-screens .mk-seg button { flex: 1; }
+.mk-hide { display: none !important; }
+@media (max-width: 480px) { .mk-tag, .mk-label.optional { display: none; } .mk { gap: 6px 8px; } }
+@media (min-width: 900px) {
+  .mk { flex-wrap: nowrap; }
+  .mk-screens { flex: 0 1 auto; order: 2; }
+  .mk-screens .mk-seg { width: auto; }
+}
+
+/* ============================================================
+   SHARED COMPONENTS
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 var(--sp-4); border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--surface); color: var(--fg); font-weight: 600;
+  transition: transform .15s ease-out, background-color .15s ease-out;
+}
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.btn.danger { color: var(--danger); border-color: var(--border); background: transparent; }
+.btn.danger:hover { background: var(--danger-soft); }
+.btn.solid-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+[data-style="a"]:not([data-mode="light"]) .btn.solid-danger { color: #1a0b0b; }
+
+.pres { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--fs-sm); white-space: nowrap; }
+.pres.active { color: var(--active); }
+.pres.idle { color: var(--muted); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; position: relative; flex: none; }
+.pres.idle .dot { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.pres.active .dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid currentColor;
+  opacity: 0; animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse { 0% { transform: scale(.5); opacity: .7; } 100% { transform: scale(1.4); opacity: 0; } }
+.pres .emo { font-size: 1.05em; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill);
+  font-size: var(--fs-xs); font-weight: 600; line-height: 1.6; white-space: nowrap;
+}
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.accent { background: var(--accent-soft); color: var(--accent); }
+.badge.plain { background: var(--surface-2); color: var(--muted); }
+.badge.live { background: var(--active-soft); color: var(--active); }
+.badge.est { background: var(--warn-soft); color: var(--warn); }
+.badge.err { background: var(--danger-soft); color: var(--danger); }
+
+/* Limit meter (bar). A = thin + tick, C = fat pill. */
+.meter { display: grid; gap: 6px; }
+.m-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.m-label { font-weight: 600; }
+.m-val { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -.01em; }
+.m-unit { font-size: var(--fs-sm); color: var(--muted); font-weight: 500; }
+.m-track { position: relative; height: 8px; background: var(--track); border-radius: var(--radius-pill); overflow: hidden; }
+.m-fill { height: 100%; background: var(--accent); border-radius: inherit; transform-origin: left; animation: grow .7s cubic-bezier(.16,1,.3,1) both; }
+.meter.is-warn .m-fill { background: var(--warn); }
+.m-tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bg); }
+.m-foot { display: flex; justify-content: space-between; gap: 8px; font-size: var(--fs-sm); color: var(--muted); }
+.meter.sm .m-val { font-size: var(--fs-lg); }
+.meter.sm .m-track { height: 6px; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Share bar */
+.share { display: flex; height: 14px; border-radius: var(--radius-pill); overflow: hidden; background: var(--track); gap: 2px; }
+.share span { height: 100%; transform-origin: left; animation: grow .7s cubic-bezier(.16,1,.3,1) both; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: var(--sp-3); font-size: var(--fs-sm); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.note { font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-2); }
+.c1 { background: var(--s1); } .c2 { background: var(--s2); } .c3 { background: var(--s3); } .c4 { background: var(--s4); } .c5 { background: var(--s5); }
+svg .f1 { fill: var(--s1); } svg .f2 { fill: var(--s2); } svg .f3 { fill: var(--s3); } svg .f4 { fill: var(--s4); } svg .f5 { fill: var(--s5); }
+
+/* Banner */
+.banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius); background: var(--danger-soft); color: var(--fg); border: 1px solid var(--danger);
+  margin-bottom: var(--sp-4);
+}
+.banner b { color: var(--danger); }
+.banner .btn { margin-left: auto; }
+
+/* Skeletons */
+.sk { background: linear-gradient(90deg, var(--surface-2) 0%, var(--track) 50%, var(--surface-2) 100%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: var(--radius-sm); }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Empty state */
+.empty { text-align: left; display: grid; gap: var(--sp-3); justify-items: start; padding: var(--sp-5); max-width: 560px; }
+.empty h2 { font-size: var(--fs-xl); }
+.empty ol { list-style: none; display: grid; gap: var(--sp-2); counter-reset: s; }
+.empty ol li { counter-increment: s; display: flex; gap: 10px; align-items: baseline; }
+.empty ol li::before { content: counter(s); flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: var(--fs-xs); }
+
+/* Toast */
+.toast { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); z-index: 250; background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: var(--radius-sm); font-weight: 600; font-size: var(--fs-sm); box-shadow: 0 8px 24px rgba(0,0,0,.25); max-width: calc(100vw - 32px); }
+.toast[hidden] { display: none; }
+
+/* Dialogs */
+dialog {
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--fg);
+  padding: 0; width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); box-shadow: 0 24px 64px -16px rgba(0,0,0,.45);
+}
+dialog::backdrop { background: rgba(10,10,14,.55); }
+dialog[open] { animation: pop .2s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.dlg { padding: var(--sp-5); display: grid; gap: var(--sp-4); }
+.dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.dlg-head h2 { font-size: var(--fs-xl); }
+.icon-btn { min-width: 44px; min-height: 44px; border-radius: var(--radius-sm); border: 1px solid transparent; background: transparent; display: grid; place-items: center; }
+.icon-btn:hover { background: var(--surface-2); }
+.code { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: clamp(34px, 11vw, 52px); font-weight: 700; letter-spacing: .08em; line-height: 1.1; }
+.code-box { background: var(--surface-2); border-radius: var(--radius); padding: var(--sp-4); display: grid; gap: 6px; }
+.count-row { display: flex; align-items: center; gap: 10px; font-size: var(--fs-sm); color: var(--muted); }
+.count-bar { flex: 1; height: 4px; background: var(--track); border-radius: 4px; overflow: hidden; }
+.count-bar span { display: block; height: 100%; background: var(--accent); transition: width 1s linear; }
+.cmd { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--bg); }
+.cmd code { flex: 1; min-width: 0; padding: 10px 12px; font-family: var(--font-num); font-size: 12.5px; line-height: 1.5; word-break: break-all; color: var(--fg); }
+.cmd .btn { border: 0; border-left: 1px solid var(--border); border-radius: 0; flex: none; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: var(--fs-sm); }
+.field input { min-height: 44px; padding: 0 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); }
+.field input[aria-invalid="true"] { border-color: var(--danger); }
+.field .help { font-size: var(--fs-xs); color: var(--muted); }
+.field .err { font-size: var(--fs-xs); color: var(--danger); font-weight: 600; }
+.steps { display: grid; gap: 6px; font-size: var(--fs-sm); color: var(--muted); padding-left: 18px; list-style: decimal; }
+.dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+.app { min-height: calc(100dvh - var(--mk-h, 100px)); }
+.wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: var(--sp-4); }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: -.01em; }
+.brand-mark { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--accent); color: var(--accent-fg); font-size: 12px; font-weight: 800; }
+.appnav a {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 var(--sp-3);
+  color: var(--muted); text-decoration: none; font-weight: 600; border-radius: var(--radius-sm);
+}
+.appnav a:hover { color: var(--fg); }
+.appnav a[aria-current="page"] { color: var(--fg); }
+.ph { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: var(--sp-3); }
+.ph h2 { font-size: var(--fs-lg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--fg); font-size: var(--fs-xs); font-weight: 600; border: 1px solid var(--border); }
+.chip.off { color: var(--muted); text-decoration: line-through; }
+.seg { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
+.seg button { min-height: 40px; min-width: 44px; padding: 0 12px; border: 0; background: transparent; border-radius: calc(var(--radius-sm) - 2px); color: var(--muted); font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.controls { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+.controls .lbl { font-size: var(--fs-sm); color: var(--muted); font-weight: 600; }
+
+/* --- Style A shell: sidebar on desktop, top tabs on phone --- */
+[data-style="a"] .app { display: grid; grid-template-columns: 1fr; }
+[data-style="a"] .top { border-bottom: 1px solid var(--border); background: var(--surface); padding: 0 var(--sp-4); }
+[data-style="a"] .top-row { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+[data-style="a"] .appnav { display: flex; gap: 2px; margin: 0 calc(var(--sp-2) * -1); }
+[data-style="a"] .appnav a { padding: 0 var(--sp-2); border-radius: 0; box-shadow: inset 0 -2px 0 transparent; font-size: var(--fs-md); }
+[data-style="a"] .appnav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
+[data-style="a"] .appnav .kbd { display: none; }
+[data-style="a"] .side-foot { display: none; }
+@media (min-width: 1024px) {
+  [data-style="a"] .app { grid-template-columns: 232px 1fr; }
+  [data-style="a"] .top { border-bottom: 0; border-right: 1px solid var(--border); padding: var(--sp-4) var(--sp-3); position: sticky; top: var(--mk-h, 56px); height: calc(100dvh - var(--mk-h, 56px)); display: flex; flex-direction: column; }
+  [data-style="a"] .top-row { padding: 0 var(--sp-2) var(--sp-4); }
+  [data-style="a"] .appnav { flex-direction: column; margin: 0; }
+  [data-style="a"] .appnav a { box-shadow: none; border-radius: var(--radius-sm); justify-content: space-between; padding: 0 var(--sp-2); min-height: 36px; }
+  [data-style="a"] .appnav a[aria-current="page"] { background: var(--surface-2); box-shadow: none; }
+  [data-style="a"] .appnav .kbd { display: inline; font-family: var(--font-num); font-size: var(--fs-xs); color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; }
+  [data-style="a"] .side-foot { display: grid; gap: 4px; margin-top: auto; padding: var(--sp-3) var(--sp-2) 0; border-top: 1px solid var(--border); font-size: var(--fs-sm); }
+}
+[data-style="a"] .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-4); min-width: 0; }
+[data-style="a"] .phead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px; margin-bottom: var(--sp-4); }
+[data-style="a"] h1 { font-size: var(--fs-xl); letter-spacing: -.015em; }
+[data-style="a"] .ph h2 { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+[data-style="a"] .sub { color: var(--muted); font-size: var(--fs-sm); }
+
+/* Overview A */
+.ovA { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0,1fr); grid-template-areas: "active" "limits" "share" "today"; }
+.ovA .area-active { grid-area: active; } .ovA .area-limits { grid-area: limits; } .ovA .area-share { grid-area: share; } .ovA .area-today { grid-area: today; }
+@media (min-width: 760px) { .ovA { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); grid-template-areas: "active limits" "share limits" "today today"; } }
+@media (min-width: 1200px) { .ovA { grid-template-areas: "active limits" "share today"; } }
+.dcards { display: grid; gap: var(--sp-2); }
+@media (min-width: 1200px) {
+  .dcard { grid-template-columns: minmax(0,1fr) auto; column-gap: 16px; }
+  .dcard .dc-top { grid-column: 1 / -1; }
+  .dcard .dc-foot { grid-column: 2; grid-row: 2 / span 2; flex-direction: column; align-items: flex-end; justify-content: center; }
+}
+.strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.strip .si { display: grid; gap: 4px; font-size: var(--fs-sm); }
+.strip .si b { font-size: var(--fs-lg); color: var(--fg); }
+.strip .m-track { height: 6px; }
+@media (min-width: 760px) { .strip { display: none; } }
+.dcard { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--sp-3); display: grid; gap: 4px; background: var(--surface-2); min-width: 0; }
+.dcard.active { border-left: 2px solid var(--active); }
+.dc-top { display: flex; align-items: center; gap: 8px; }
+.dname { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: var(--fs-lg); }
+.dname svg { color: var(--muted); }
+.dc-top .pres { margin-left: auto; }
+.dc-tool { font-size: var(--fs-sm); color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-tool .sep { color: var(--muted); }
+.dc-sess { font-size: var(--fs-sm); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-xs); color: var(--muted); }
+.lim-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.lim-head h2 { font-size: var(--fs-sm) !important; margin-right: auto; }
+.lim-stack { display: grid; gap: var(--sp-4); margin-top: var(--sp-3); }
+.other-acct { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: var(--fs-sm); padding-top: var(--sp-3); border-top: 1px solid var(--border); }
+.codex { display: grid; gap: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--border); }
+.codex h3 { font-size: var(--fs-sm); display: flex; align-items: center; gap: 8px; }
+.codex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--sp-3); }
+@media (min-width: 760px) { .stats.four { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.stat .k { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+.stat .v { font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.stat .d { font-size: var(--fs-xs); color: var(--muted); }
+
+/* --- Style B shell: quiet top bar, one centred reading column --- */
+[data-style="b"] .top { background: var(--bg); }
+[data-style="b"] .top-row { max-width: 880px; margin: 0 auto; padding: var(--sp-3) var(--sp-4) 0; display: flex; justify-content: space-between; align-items: center; }
+[data-style="b"] .brand-mark { border-radius: 50%; }
+[data-style="b"] .appnav { max-width: 880px; margin: 0 auto; padding: var(--sp-2) var(--sp-4) 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 2px; }
+[data-style="b"] .appnav a { border-radius: var(--radius-pill); padding: 0 var(--sp-3); font-size: var(--fs-sm); }
+[data-style="b"] .appnav a[aria-current="page"] { background: var(--fg); color: var(--bg); }
+[data-style="b"] .appnav .ic, [data-style="b"] .appnav .kbd, [data-style="b"] .side-foot { display: none; }
+@media (max-width: 400px) { [data-style="b"] .appnav { grid-template-columns: repeat(4, 1fr); } [data-style="b"] .appnav a { justify-content: center; padding: 0 6px; } }
+[data-style="b"] .wrap { max-width: 880px; padding: var(--sp-4) var(--sp-4) var(--sp-6); }
+[data-style="b"] .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--sp-4); }
+@media (min-width: 640px) { [data-style="b"] .card { padding: var(--sp-5); } }
+[data-style="b"] section + section, [data-style="b"] .stack > * + * { margin-top: var(--sp-4); }
+[data-style="b"] h1 { font-size: var(--fs-2xl); font-weight: 650; letter-spacing: -.025em; line-height: 1.15; }
+[data-style="b"] h2 { font-size: var(--fs-lg); font-weight: 650; }
+[data-style="b"] .sub { color: var(--muted); }
+[data-style="b"] .phead { display: grid; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-5); }
+.lede { font-size: var(--fs-lg); color: var(--muted); max-width: 52ch; }
+.lede b { color: var(--fg); font-weight: 650; }
+.b-people { display: grid; }
+.b-row { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: var(--sp-3); padding: var(--sp-3) 0; align-items: start; }
+.b-row + .b-row { border-top: 1px solid var(--border); }
+.avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: #fff; }
+.b-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 650; font-size: var(--fs-lg); }
+.b-what { color: var(--fg); }
+.b-sess { color: var(--muted); font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); }
+.rings { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); margin-top: var(--sp-3); }
+.ring { display: grid; justify-items: center; text-align: center; gap: 4px; }
+.ring svg { width: 100%; max-width: 168px; height: auto; }
+.ring .rv { font-size: 30px; font-weight: 650; fill: var(--fg); font-family: var(--font-num); }
+.ring .ru { font-size: 13px; fill: var(--muted); }
+.ring .rt { fill: none; stroke: var(--track); }
+.ring .rf { fill: none; stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .8s cubic-bezier(.16,1,.3,1); }
+.ring.is-warn .rf { stroke: var(--warn); }
+.ring .rl { font-weight: 650; }
+.ring .rr { color: var(--muted); font-size: var(--fs-sm); }
+.src-line { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: var(--fs-sm); color: var(--muted); margin-top: var(--sp-3); }
+.b-two { display: grid; gap: var(--sp-4); }
+@media (min-width: 720px) { .b-two { grid-template-columns: 1.3fr 1fr; } }
+[data-style="b"] .stat .k { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); }
+.plain-list { display: grid; gap: var(--sp-2); margin-top: var(--sp-3); }
+.plain-list li { display: flex; justify-content: space-between; gap: 12px; }
+
+/* --- Style C shell: greeting header, bottom tab bar on phone --- */
+[data-style="c"] .top { padding: var(--sp-4) var(--sp-4) 0; max-width: 1180px; margin: 0 auto; }
+[data-style="c"] .top-row { display: flex; justify-content: space-between; align-items: center; }
+[data-style="c"] .brand-mark { border-radius: 10px; width: 30px; height: 30px; font-size: 16px; background: var(--accent-soft); }
+[data-style="c"] .appnav {
+  position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 50; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 6px; box-shadow: var(--shadow);
+}
+[data-style="c"] .appnav a { flex-direction: column; gap: 0; justify-content: center; min-height: 52px; font-size: 12px; border-radius: 16px; padding: 4px; }
+[data-style="c"] .appnav .ic { font-size: 20px; line-height: 1.1; }
+[data-style="c"] .appnav a[aria-current="page"] { background: var(--accent-soft); color: var(--fg); }
+[data-style="c"] .appnav .kbd, [data-style="c"] .side-foot { display: none; }
+[data-style="c"] .wrap { max-width: 1180px; padding-bottom: 104px; }
+@media (min-width: 768px) {
+  [data-style="c"] .appnav { position: static; display: flex; margin-top: var(--sp-3); box-shadow: none; background: transparent; border: 0; padding: 0; gap: 6px; }
+  [data-style="c"] .appnav a { flex-direction: row; gap: 6px; min-height: 44px; padding: 0 16px; font-size: var(--fs-md); border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+  [data-style="c"] .appnav .ic { font-size: 17px; }
+  [data-style="c"] .appnav a[aria-current="page"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  [data-style="c"] .wrap { padding-bottom: var(--sp-6); }
+}
+[data-style="c"] .tile { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: var(--sp-4); box-shadow: var(--shadow); min-width: 0; }
+[data-style="c"] h1 { font-size: var(--fs-2xl); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+[data-style="c"] h2 { font-size: var(--fs-lg); font-weight: 800; }
+[data-style="c"] .sub { color: var(--muted); }
+[data-style="c"] .phead { display: grid; gap: 6px; margin: var(--sp-2) 0 var(--sp-4); }
+.c-wave { font-weight: 700; color: var(--accent); }
+.c-bento { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0,1fr); }
+.c-devs { display: grid; gap: var(--sp-3); }
+@media (min-width: 760px) {
+  .c-bento { grid-template-columns: repeat(6, minmax(0,1fr)); }
+  .c-devs { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .c-limits { grid-column: span 4; } .c-share { grid-column: span 2; }
+  .c-today { grid-column: span 3; } .c-codex { grid-column: span 3; }
+}
+.ctile { border-radius: var(--radius); padding: var(--sp-4); display: grid; gap: 8px; align-content: start; border: 2px solid transparent; min-width: 0; }
+.ctile.t1 { background: var(--tint-1); } .ctile.t2 { background: var(--tint-2); } .ctile.t3 { background: var(--tint-3); }
+.ctile.idle { background: var(--surface); border-color: var(--border); border-style: dashed; }
+.ct-top { display: flex; align-items: center; gap: 10px; }
+.ct-emoji { width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.7); display: grid; place-items: center; font-size: 24px; flex: none; }
+.ct-top h3 { font-size: var(--fs-lg); font-weight: 800; line-height: 1.2; }
+.ct-top .who { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+.ct-top .pres { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: var(--surface); }
+.ct-what { font-weight: 600; }
+.ct-sess { color: var(--muted); font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: var(--fs-sm); color: var(--muted); }
+[data-style="c"] .meter { background: var(--surface-2); border-radius: 18px; padding: var(--sp-3); }
+[data-style="c"] .m-track { height: 18px; border: 2px solid var(--fg); background: var(--surface); }
+[data-style="c"] .m-fill { border-radius: 999px; }
+[data-style="c"] .m-tick { background: var(--fg); opacity: .35; width: 2px; }
+[data-style="c"] .meter.sm .m-track { height: 12px; }
+[data-style="c"] .share { height: 26px; border: 2px solid var(--fg); background: var(--surface); }
+[data-style="c"] .stat .k { text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); }
+[data-style="c"] .stat .v { font-weight: 800; }
+[data-style="c"] .btn { border-radius: 999px; border-width: 2px; }
+[data-style="c"] .btn.primary { box-shadow: 0 3px 0 #7c2a08; }
+[data-style="c"] .btn.primary:active { box-shadow: 0 1px 0 #7c2a08; transform: translateY(2px); }
+[data-style="c"] .seg { border-radius: 999px; border-width: 2px; }
+[data-style="c"] .seg button { border-radius: 999px; }
+
+/* ============================================================
+   USAGE
+   ============================================================ */
+.u-grid { display: grid; gap: var(--sp-3); grid-template-columns: minmax(0,1fr); }
+@media (min-width: 1000px) { .u-grid { grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); } .u-grid .span { grid-column: 1 / -1; } }
+.chartbox { width: 100%; margin-top: var(--sp-3); }
+.chartbox svg { display: block; }
+.chartbox .gl { stroke: var(--border); stroke-width: 1; }
+.chartbox .ax { fill: var(--muted); font-size: 11px; font-family: var(--font-num); }
+[data-style="b"] .chartbox .ax, [data-style="c"] .chartbox .ax { font-size: 12px; font-family: var(--font); }
+.tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.tbl th { text-align: left; font-weight: 600; color: var(--muted); font-size: var(--fs-xs); padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tbl td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tbl td.r, .tbl th.r { text-align: right; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl .model { font-family: var(--font-num); font-size: var(--fs-sm); }
+@media (max-width: 639px) {
+  .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; }
+  .tbl tr { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .tbl tr:last-child { border-bottom: 0; }
+  .tbl td { padding: 0; border: 0; }
+  .tbl td.r { text-align: right; }
+  .tbl td[data-l]::before { content: attr(data-l) " "; color: var(--muted); font-size: var(--fs-xs); }
+  .tbl td.t-tool { font-weight: 700; }
+  .tbl td.t-prov { grid-column: 1; }
+  .tbl td.t-model { grid-column: 1 / -1; overflow-wrap: anywhere; }
+}
+.src { font-size: var(--fs-xs); font-weight: 600; }
+.proj { display: grid; }
+.proj li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.proj li:last-child { border-bottom: 0; }
+.proj .pf { font-weight: 700; font-family: var(--font-num); font-size: var(--fs-sm); }
+[data-style="b"] .proj .pf, [data-style="c"] .proj .pf { font-family: var(--font); font-size: var(--fs-md); }
+.proj .pt { grid-column: 1 / -1; color: var(--muted); font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.proj .pv { text-align: right; font-size: var(--fs-sm); }
+
+/* ============================================================
+   DEVICES
+   ============================================================ */
+.acct-group + .acct-group { margin-top: var(--sp-5); }
+.acct-h { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: var(--sp-2); font-size: var(--fs-sm); color: var(--muted); }
+.acct-h b { color: var(--fg); }
+.dev-list { display: grid; gap: var(--sp-2); }
+.dev { display: grid; gap: var(--sp-3); padding: var(--sp-4); min-width: 0; }
+[data-style="a"] .dev { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+[data-style="b"] .dev { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--sp-4); }
+[data-style="c"] .dev { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.dev-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.name-edit { position: relative; display: inline-flex; align-items: center; flex: 1 1 160px; min-width: 0; max-width: 280px; }
+.name-edit input {
+  width: 100%; min-height: 44px; padding: 0 36px 0 8px; margin-left: -8px; border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: transparent; font-weight: 700; font-size: var(--fs-lg);
+}
+.name-edit input:hover { border-color: var(--border); }
+.name-edit input:focus { border-color: var(--accent); background: var(--bg); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+.name-edit svg { position: absolute; right: 10px; color: var(--muted); pointer-events: none; }
+.dev-top .btn { margin-left: auto; }
+.dl { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--sp-3) var(--sp-4); }
+@media (min-width: 760px) { .dl { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (min-width: 1100px) { [data-style="a"] .dl { grid-template-columns: repeat(6, minmax(0,auto)); } }
+.dl div { min-width: 0; }
+.dl dt { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+.dl dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.dl .wide { grid-column: 1 / -1; }
+@media (min-width: 760px) { .dl .wide { grid-column: span 1; } [data-style="a"] .dl .wide { grid-column: span 1; } }
+.saved { font-size: var(--fs-xs); color: var(--active); font-weight: 600; }
+
+/* ============================================================
+   WIDGET
+   ============================================================ */
+.desk {
+  position: relative; border-radius: 14px; overflow: hidden; min-height: 420px; padding: 16px 16px 64px;
+  background:
+    radial-gradient(120% 80% at 10% 0%, #3d5a80 0%, transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, #98c1d9 0%, transparent 55%),
+    linear-gradient(160deg, #23324a, #1c2534);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 16px; border: 1px solid var(--border);
+}
+.desk-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: rgba(18,22,30,.85); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; color: #e8ecf2; font: 13px/1 ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+.desk-bar .apps { display: flex; gap: 8px; }
+.desk-bar .apps span { width: 26px; height: 26px; border-radius: 6px; background: rgba(255,255,255,.14); }
+.desk-icons { position: absolute; left: 16px; top: 16px; display: grid; gap: 18px; }
+.desk-icons span { width: 40px; height: 40px; border-radius: 8px; background: rgba(255,255,255,.12); }
+.wd { width: min(300px, 100%); height: 200px; overflow: hidden; background: var(--surface); color: var(--fg); font-family: var(--font); position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+[data-style="a"] .wd, [data-style="a"].wd { border-radius: 10px; border: 1px solid var(--border); font-size: 12px; }
+[data-style="b"] .wd, [data-style="b"].wd { border-radius: 18px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.35); font-size: 13px; padding: 14px 16px; }
+[data-style="c"] .wd, [data-style="c"].wd { border-radius: 24px; border: 2px solid var(--border); font-size: 13px; padding: 12px 14px; }
+.wd-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; }
+.wd-h .badge { font-size: 11px; }
+.wd-devs { display: grid; gap: 3px; }
+.wd-dev { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.wd-dev .n { font-weight: 600; flex: none; }
+.wd-dev .w { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.wd-dev .pres { font-size: 11px; }
+.wd-lims { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.wd-lim .k { font-size: 11px; color: var(--muted); font-weight: 600; }
+.wd-lim .v { font-size: 20px; font-weight: 700; line-height: 1.1; font-family: var(--font-num); }
+.wd-lim .m-track { height: 6px; margin-top: 4px; }
+[data-style="c"] .wd-lim .m-track, [data-style="c"].wd .wd-lim .m-track { height: 10px; border-width: 2px; }
+.wd-lim .r { font-size: 11px; color: var(--muted); }
+.wd-off { margin: auto; text-align: center; display: grid; gap: 4px; }
+.wd-off b { color: var(--danger); }
+.wd-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.wd-cap { font-size: var(--fs-sm); color: var(--muted); margin-top: 6px; }
+.desk-note { position: relative; z-index: 1; align-self: flex-start; margin-top: auto; color: #e8ecf2; font: 12px/1.4 ui-sans-serif, system-ui, "Segoe UI", sans-serif; background: rgba(18,22,30,.7); padding: 6px 10px; border-radius: 6px; }
+
+/* ============================================================
+   REDUCED MOTION: disable everything
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .pres.active .dot::after { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Mockup switcher (not part of the product) -->
+<div class="mk" id="mk" role="region" aria-label="Mockup switcher">
+  <span class="mk-tag">token-diary · mockup</span>
+  <div class="mk-group">
+    <span class="mk-label optional" id="mk-style-l">Style</span>
+    <div class="mk-seg" role="group" aria-labelledby="mk-style-l">
+      <button type="button" data-mk-style="a" title="A: Calm dark, data-dense">A</button>
+      <button type="button" data-mk-style="b" title="B: Minimal light">B</button>
+      <button type="button" data-mk-style="c" title="C: Playful warm">C</button>
+    </div>
+  </div>
+  <div class="mk-group" id="mk-mode-g">
+    <div class="mk-seg" role="group" aria-label="Colour mode (style A)">
+      <button type="button" data-mk-mode="dark" aria-label="Dark mode">Dark</button>
+      <button type="button" data-mk-mode="light" aria-label="Light mode">Light</button>
+    </div>
+  </div>
+  <div class="mk-group">
+    <label class="mk-label optional" for="mk-state">State</label>
+    <select id="mk-state" aria-label="Demo state">
+      <option value="live">Live data</option>
+      <option value="loading">Loading</option>
+      <option value="empty">Empty</option>
+      <option value="error">Error</option>
+    </select>
+  </div>
+  <div class="mk-group mk-screens">
+    <div class="mk-seg" role="group" aria-label="Screen">
+      <button type="button" data-mk-screen="overview">Overview</button>
+      <button type="button" data-mk-screen="usage">Usage</button>
+      <button type="button" data-mk-screen="devices">Devices</button>
+      <button type="button" data-mk-screen="widget">Widget</button>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- Pair dialog -->
+<dialog id="pair" aria-labelledby="pair-h">
+  <form method="dialog" class="dlg" id="pair-form" novalidate>
+    <div class="dlg-head">
+      <div>
+        <h2 id="pair-h">Add a device</h2>
+        <p class="muted" style="font-size:var(--fs-sm)">Run one command on the new PC. The code works once and expires in 10 minutes.</p>
+      </div>
+      <button class="icon-btn" value="cancel" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="code-box">
+      <span class="muted" style="font-size:var(--fs-xs);font-weight:600">Pairing code</span>
+      <span class="code" id="pair-code" aria-label="Pairing code 4 8 2 9 1 3">482 913</span>
+      <div class="count-row">
+        <span id="pair-time" class="num" aria-live="off">10:00</span>
+        <span class="count-bar" aria-hidden="true"><span id="pair-bar" style="width:100%"></span></span>
+        <span id="pair-left">left</span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="pair-name">Device name</label>
+      <input id="pair-name" value="PC2" maxlength="32" autocomplete="off" aria-describedby="pair-name-help pair-name-err">
+      <span class="help" id="pair-name-help">Shown on every card. You can rename it later.</span>
+      <span class="err" id="pair-name-err" hidden>Give the device a name (1 to 32 characters).</span>
+    </div>
+    <div class="field">
+      <span style="font-weight:600;font-size:var(--fs-sm)" id="pair-cmd-l">Run this on the new PC</span>
+      <div class="cmd">
+        <code id="pair-cmd" aria-labelledby="pair-cmd-l"></code>
+        <button type="button" class="btn" id="pair-copy">Copy</button>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>Install the agent from the Releases page.</li>
+      <li>Paste the command in a terminal. It pairs and starts on login.</li>
+      <li>This dialog closes by itself once the PC checks in.</li>
+    </ol>
+    <div class="dlg-actions">
+      <button type="button" class="btn" id="pair-new" hidden>Get a new code</button>
+      <button class="btn" value="cancel">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Revoke dialog -->
+<dialog id="revoke" aria-labelledby="revoke-h">
+  <form method="dialog" class="dlg">
+    <h2 id="revoke-h">Revoke <span id="revoke-name"></span>?</h2>
+    <p class="muted">Its token stops working right away and it stops sending usage. Past usage stays in your history. To add it back, pair it again.</p>
+    <div class="dlg-actions">
+      <button class="btn" value="cancel">Cancel</button>
+      <button class="btn solid-danger" value="confirm">Revoke device</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- helpers ---------------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var trunc = function (s, n) { n = n || 60; return s.length > n ? s.slice(0, n).replace(/\s+$/, '') + '…' : s; };
+  var fmtTok = function (n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e8 ? 0 : n >= 1e7 ? 1 : 2).replace(/\.0+$|(\.\d*?)0+$/, '$1') + 'M';
+    if (n >= 1e3) return Math.round(n / 1e3) + 'k';
+    return String(Math.round(n));
+  };
+  var fmtUsd = function (n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+
+  /* ---------------- fake household data ---------------- */
+  var DEVICES = [
+    { id: 'pc1', name: 'PC1', owner: true, kind: 'desktop', emoji: '🖥️', os: 'Windows 11', agent: '0.3.1', account: 'owner@example.com', plan: 'Max 5x',
+      status: 'active', tool: 'Claude Code', project: 'token-diary', session: 'Fix pairing flow so codes expire after ten minutes and only work once',
+      ago: '2 min ago', lastSeen: 'just now', tools: ['claude-code', 'codex', 'opencode', 'pi'], optouts: [], color: 1, tint: 1 },
+    { id: 'fam', name: 'Family PC', kind: 'desktop', emoji: '🖥️', os: 'Windows 10', agent: '0.3.1', account: 'family@example.com', plan: 'Pro', otherAccount: true,
+      status: 'active', tool: 'Codex', project: 'school-site', session: 'Add a contact form to the class page with basic validation please',
+      ago: '40 s ago', lastSeen: 'just now', tools: ['codex', 'kilo'], optouts: ['openrouter'], color: 2, tint: 2 },
+    { id: 'lap', name: 'Laptop', kind: 'laptop', emoji: '💻', os: 'macOS 15', agent: '0.3.0', account: 'owner@example.com', plan: 'Max 5x',
+      status: 'idle', tool: 'Claude Code', project: 'recipes-app', session: 'Why does the grocery list duplicate items after a sync on iOS',
+      ago: '3 h ago', lastSeen: '3 h ago', tools: ['claude-code', 'codex'], optouts: ['pi'], color: 3, tint: 3, update: '0.3.1' }
+  ];
+  var SHARE = [{ name: 'PC1', pct: 74, tok: 1.94e6, c: 1 }, { name: 'Laptop', pct: 26, tok: 0.68e6, c: 3 }];
+  var LIM = { h5: 62, h5r: 'resets in 1h 48m', wk: 41, wkr: 'resets Mon 09:00', plan: 'Max 5x', acct: 'owner@example.com', updated: '2 min ago',
+    other: { acct: 'family@example.com', plan: 'Pro', h5: 18, wk: 33 },
+    codex: { h5: 27, h5r: 'resets in 3h 12m', wk: 9, wkr: 'resets Tue 14:00' } };
+
+  // usage combos: device, tool, provider, model, weight, $ per 1M tokens, cost source
+  var COMBOS = [
+    { dev: 'PC1', tool: 'claude-code', prov: 'anthropic', model: 'claude-opus-5-5', w: 0.40, p: 2.35, src: 'litellm' },
+    { dev: 'PC1', tool: 'opencode', prov: 'openrouter', model: 'qwen/qwen3-coder', w: 0.08, p: 0.41, src: 'log' },
+    { dev: 'PC1', tool: 'pi', prov: 'ollama', model: 'llama3.3 (local)', w: 0.05, p: 0, src: 'local' },
+    { dev: 'Family PC', tool: 'codex', prov: 'openai', model: 'gpt-5.x', w: 0.19, p: 1.32, src: 'litellm', wkd: 1.7 },
+    { dev: 'Family PC', tool: 'kilo', prov: 'anthropic', model: 'claude-sonnet-5-5', w: 0.06, p: 1.86, src: 'litellm', wkd: 1.4 },
+    { dev: 'Laptop', tool: 'claude-code', prov: 'anthropic', model: 'claude-opus-5-5', w: 0.14, p: 2.35, src: 'litellm' },
+    { dev: 'Laptop', tool: 'codex', prov: 'openai', model: 'gpt-5.x', w: 0.08, p: 1.32, src: 'litellm' }
+  ];
+  var KEYS = {
+    device: ['PC1', 'Family PC', 'Laptop'],
+    tool: ['claude-code', 'codex', 'opencode', 'kilo', 'pi'],
+    model: ['claude-opus-5-5', 'gpt-5.x', 'claude-sonnet-5-5', 'qwen/qwen3-coder', 'llama3.3 (local)']
+  };
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DAYS = (function () {
+    var seed = 20261204;
+    var r = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    var out = [];
+    for (var i = 89; i >= 0; i--) {
+      var d = new Date(2026, 11, 4 - i);
+      var wd = d.getDay(), weekend = wd === 0 || wd === 6;
+      var base = 8.2e6 * (1 + (89 - i) / 260) * (i === 0 ? 0.55 : 1);
+      var day = { date: d, label: MON[d.getMonth()] + ' ' + d.getDate(), rows: [] };
+      COMBOS.forEach(function (c) {
+        var f = weekend ? (c.wkd || 0.45) : 1;
+        var skip = c.dev === 'Laptop' && r() < 0.35;
+        var t = skip ? 0 : base * c.w * f * (0.5 + r() * 1.0);
+        day.rows.push({ c: c, t: t });
+      });
+      out.push(day);
+    }
+    return out;
+  })();
+  var PROJECTS = [
+    { f: 'token-diary', t: 'Fix pairing flow so codes expire after ten minutes and only work once', d: 'PC1', tok: 41.2e6 },
+    { f: 'school-site', t: 'Add a contact form to the class page with basic validation please', d: 'Family PC', tok: 17.9e6 },
+    { f: 'token-diary', t: 'Write the D1 migration for usage events with a unique dedupe key per message', d: 'PC1', tok: 12.6e6 },
+    { f: 'recipes-app', t: 'Why does the grocery list duplicate items after a sync on iOS', d: 'Laptop', tok: 9.8e6 },
+    { f: 'school-site', t: 'Make the timeline section readable on a phone screen', d: 'Family PC', tok: 6.1e6 },
+    { f: 'dotfiles', t: 'Set up a tmux config with sane defaults and mouse support', d: 'PC1', tok: 2.4e6 }
+  ];
+
+  /* ---------------- state + URL hash ---------------- */
+  var ALLOWED = { style: ['a', 'b', 'c'], mode: ['dark', 'light'], screen: ['overview', 'usage', 'devices', 'widget'],
+    state: ['live', 'loading', 'empty', 'error'], range: ['7d', '30d', '90d'], group: ['device', 'tool', 'model'] };
+  var S = { style: 'a', mode: 'dark', screen: 'overview', state: 'live', range: '30d', group: 'device' };
+  var devices = DEVICES.map(function (d) { return Object.assign({}, d); });
+  var lastScreen = null;
+
+  function readHash() {
+    var p = new URLSearchParams(location.hash.replace(/^#/, ''));
+    Object.keys(ALLOWED).forEach(function (k) {
+      var v = p.get(k);
+      if (v && ALLOWED[k].indexOf(v) !== -1) S[k] = v;
+    });
+  }
+  function toHash() {
+    return Object.keys(ALLOWED).map(function (k) { return k + '=' + S[k]; }).join('&');
+  }
+  function go(patch) {
+    Object.assign(S, patch);
+    if (patch.state === 'live' || patch.state === 'empty') devices = DEVICES.map(function (d) { return Object.assign({}, d); });
+    var h = toHash();
+    if (location.hash.replace(/^#/, '') !== h) location.hash = h; else render();
+  }
+
+  /* ---------------- small components ---------------- */
+  var ICON = {
+    desktop: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>',
+    laptop: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20"/></svg>',
+    pencil: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',
+    plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+  };
+  function presence(d) {
+    var on = d.status === 'active';
+    if (S.style === 'c') return '<span class="pres ' + d.status + '"><span class="emo" aria-hidden="true">' + (on ? '🟢' : '⚪') + '</span>' + (on ? 'Active' : 'Idle') + '</span>';
+    return '<span class="pres ' + d.status + '"><span class="dot" aria-hidden="true"></span>' + (on ? 'Active' : 'Idle') + '</span>';
+  }
+  function acctBadge(d) {
+    return d.otherAccount ? '<span class="badge warn" title="Claude account: ' + esc(d.account) + '"><span aria-hidden="true">⚠️</span> On another Claude account</span>' : '';
+  }
+  function srcBadge(kind, stale) {
+    if (stale) return '<span class="badge err">offline · data from 14 min ago</span>';
+    if (kind === 'live') return '<span class="badge live"><span class="dot" aria-hidden="true" style="width:6px;height:6px"></span>live · updated ' + LIM.updated + '</span>';
+    if (kind === 'est') return '<span class="badge est">estimate</span>';
+    return '<span class="badge plain">from Codex logs</span>';
+  }
+  function meter(label, pct, reset, small) {
+    return '<div class="meter' + (pct >= 80 ? ' is-warn' : '') + (small ? ' sm' : '') + '">' +
+      '<div class="m-row"><span class="m-label">' + label + '</span><span class="m-val num">' + pct + '%<span class="m-unit"> used</span></span></div>' +
+      '<div class="m-track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(label) + ': ' + pct + '% used, ' + esc(reset) + '">' +
+      '<div class="m-fill" style="width:' + pct + '%"></div><span class="m-tick" style="left:80%" aria-hidden="true"></span></div>' +
+      '<div class="m-foot"><span>' + reset + '</span><span class="num">' + (100 - pct) + '% left</span></div></div>';
+  }
+  function ring(pct, label, reset) {
+    var r = 52, c = 2 * Math.PI * r, off = c * (1 - pct / 100);
+    return '<div class="ring' + (pct >= 80 ? ' is-warn' : '') + '">' +
+      '<svg viewBox="0 0 128 128" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' + esc(label) + ': ' + (100 - pct) + '% left, ' + esc(reset) + '">' +
+      '<circle class="rt" cx="64" cy="64" r="' + r + '" stroke-width="10"/>' +
+      '<circle class="rf" cx="64" cy="64" r="' + r + '" stroke-width="10" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 64 64)"/>' +
+      '<text class="rv" x="64" y="66" text-anchor="middle">' + (100 - pct) + '%</text>' +
+      '<text class="ru" x="64" y="86" text-anchor="middle">left</text></svg>' +
+      '<span class="rl">' + label + '</span><span class="rr">' + pct + '% used · ' + reset + '</span></div>';
+  }
+  function shareBlock() {
+    return '<div class="share" role="img" aria-label="Share of the current 5-hour window: ' + SHARE.map(function (s) { return s.name + ' ' + s.pct + '%'; }).join(', ') + '">' +
+      SHARE.map(function (s) { return '<span class="c' + s.c + '" style="width:' + s.pct + '%"></span>'; }).join('') + '</div>' +
+      '<ul class="legend">' + SHARE.map(function (s) {
+        return '<li><span class="sw c' + s.c + '" aria-hidden="true"></span>' + s.name + ' <b class="num">' + s.pct + '%</b><span class="muted num">' + fmtTok(s.tok) + ' tokens</span></li>';
+      }).join('') + '</ul>' +
+      '<p class="note">Family PC is on another Claude account, so it does not count toward this window.</p>';
+  }
+  function today() {
+    var day = DAYS[DAYS.length - 1], tok = 0, cost = 0, logged = 0;
+    day.rows.forEach(function (x) { tok += x.t; cost += x.t / 1e6 * x.c.p; if (x.c.src === 'log') logged += x.t / 1e6 * x.c.p; });
+    return { tok: tok, cost: cost, logged: logged, sessions: 9, msgs: 312 };
+  }
+  function banner() {
+    return S.state === 'error' ? '<div class="banner" role="alert"><span><b>Can\'t reach your server.</b> Showing data from 14 min ago. Retrying every 15 s.</span><button type="button" class="btn" data-action="retry">Retry now</button></div>' : '';
+  }
+  function emptyState(what) {
+    var art = '<svg width="120" height="72" viewBox="0 0 120 72" fill="none" aria-hidden="true"><rect x="6" y="8" width="60" height="40" rx="6" stroke="var(--border)" stroke-width="3"/><path d="M26 60h20M36 48v12" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/><rect x="74" y="22" width="40" height="26" rx="5" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 5"/><path d="M70 58h48" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><circle cx="94" cy="35" r="3" fill="var(--accent)"/></svg>';
+    var title = what === 'usage' ? (S.style === 'c' ? 'No usage yet 🌱' : 'No usage yet') : (S.style === 'c' ? 'No computers yet 👀' : 'No devices yet');
+    var body = what === 'usage' ? 'Charts fill in after a paired device sends its first batch. That takes about a minute.' : 'Pair a PC to see who is using the subscription and how much limit is left.';
+    return '<div class="' + (S.style === 'a' ? 'panel' : S.style === 'b' ? 'card' : 'tile') + '"><div class="empty">' + art +
+      '<h2>' + title + '</h2><p class="muted">' + body + '</p>' +
+      '<ol><li>Install the agent on the PC.</li><li>Click "Pair a device" and copy the command.</li><li>Run it. The card shows up here.</li></ol>' +
+      '<button type="button" class="btn primary" data-action="pair">' + ICON.plus + 'Pair a device</button></div></div>';
+  }
+  function skel(kind) {
+    var box = S.style === 'a' ? 'panel' : S.style === 'b' ? 'card' : 'tile';
+    var line = function (w, h) { return '<div class="sk" style="width:' + w + ';height:' + (h || 12) + 'px"></div>'; };
+    var cards = '';
+    for (var i = 0; i < 3; i++) cards += '<div style="display:grid;gap:8px;padding:12px 0">' + line('40%', 16) + line('70%') + line('55%') + '</div>';
+    return '<div aria-busy="true"><p class="sr">Loading ' + kind + '…</p>' +
+      '<div style="display:grid;gap:12px;margin-bottom:16px">' + line('160px', 24) + line('240px') + '</div>' +
+      '<div style="display:grid;gap:12px">' +
+      '<div class="' + box + '">' + cards + '</div>' +
+      '<div class="' + box + '" style="display:grid;gap:14px">' + line('30%', 14) + line('100%', 10) + line('100%', 10) + '</div>' +
+      '</div></div>';
+  }
+
+  /* ---------------- OVERVIEW ---------------- */
+  function overview() {
+    if (S.state === 'loading') return skel('overview');
+    if (S.state === 'empty' || devices.length === 0) {
+      return pageHead('Overview', S.style === 'c' ? 'Hi there 👋' : 'No devices are reporting yet.') + emptyState('overview');
+    }
+    return banner() + (S.style === 'a' ? ovA() : S.style === 'b' ? ovB() : ovC());
+  }
+  function pageHead(title, sub, right) {
+    return '<div class="phead"><div><h1 id="h1" tabindex="-1">' + title + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div>' + (right || '') + '</div>';
+  }
+  function activeCount() { return devices.filter(function (d) { return d.status === 'active'; }).length; }
+  var stale = function () { return S.state === 'error'; };
+
+  function ovA() {
+    var t = today();
+    var cards = devices.map(function (d) {
+      var on = d.status === 'active';
+      return '<article class="dcard ' + d.status + '" aria-label="' + esc(d.name) + ', ' + (on ? 'active' : 'idle') + '">' +
+        '<div class="dc-top"><span class="dname">' + ICON[d.kind] + esc(d.name) + '</span>' + (d.owner ? '<span class="badge plain">owner</span>' : '') + presence(d) + '</div>' +
+        '<div class="dc-tool num">' + (on ? '' : '<span class="muted">last </span>') + esc(d.tool) + ' <span class="sep">/</span> ' + esc(d.project) + '</div>' +
+        '<div class="dc-sess" title="' + esc(d.session) + '">“' + esc(trunc(d.session)) + '”</div>' +
+        '<div class="dc-foot"><span class="num">' + d.ago + '</span>' + acctBadge(d) + '</div></article>';
+    }).join('');
+    return pageHead('Overview', 'Household · ' + devices.length + ' devices · ' + activeCount() + ' active now', srcBadge('live', stale()) + strip()) +
+      '<div class="ovA">' +
+      '<section class="panel area-active" aria-labelledby="hA"><div class="ph"><h2 id="hA">Active now</h2><span class="num muted">' + activeCount() + '/' + devices.length + '</span></div><div class="dcards">' + cards + '</div></section>' +
+      '<section class="panel area-limits" aria-labelledby="hL"><div class="lim-head"><h2 id="hL" class="ph" style="margin:0">Claude limits</h2><span class="badge accent">' + LIM.plan + '</span>' + (stale() ? srcBadge(0, true) : '<span class="badge live">live</span>') + '</div>' +
+        '<p class="sub" style="margin-top:4px">' + LIM.acct + ' · updated ' + LIM.updated + '</p>' +
+        '<div class="lim-stack">' + meter('5-hour window', LIM.h5, LIM.h5r) + meter('Weekly', LIM.wk, LIM.wkr) +
+        '<div class="other-acct"><span class="num">' + LIM.other.acct + '</span><span class="badge plain">' + LIM.other.plan + '</span>' + srcBadge('est') + '<span class="num muted">5h ' + LIM.other.h5 + '% · week ' + LIM.other.wk + '%</span></div>' +
+        '<div class="codex"><h3>Codex <span class="badge plain">from logs</span></h3><div class="codex-grid">' + meter('5-hour', LIM.codex.h5, LIM.codex.h5r, true) + meter('Weekly', LIM.codex.wk, LIM.codex.wkr, true) + '</div></div>' +
+        '</div></section>' +
+      '<section class="panel area-share" aria-labelledby="hS"><div class="ph"><h2 id="hS">Share of current 5-hour window</h2><span class="num muted">' + fmtTok(2.62e6) + '</span></div>' + shareBlock() + '</section>' +
+      '<section class="panel area-today" aria-labelledby="hT"><div class="ph"><h2 id="hT">Today</h2><span class="muted" style="font-size:var(--fs-xs)">since 00:00</span></div><div class="stats four">' +
+        stat('Tokens', fmtTok(t.tok), 'in 18% · out 3% · cache 79%') + stat('Est. cost', fmtUsd(t.cost), fmtUsd(t.logged) + ' logged by OpenRouter') +
+        stat('Sessions', t.sessions, 'across 4 projects') + stat('Messages', t.msgs, 'peak 11:00–12:00') + '</div></section>' +
+      '</div>';
+  }
+  function strip() {
+    var it = function (k, p) {
+      return '<div class="si"><span class="muted">' + k + ' <b class="num">' + p + '%</b> used</span><div class="m-track" aria-hidden="true"><div class="m-fill" style="width:' + p + '%"></div></div></div>';
+    };
+    return '<div class="strip" role="group" aria-label="Claude limits summary">' + it('5-hour', LIM.h5) + it('Weekly', LIM.wk) + '</div>';
+  }
+  function stat(k, v, d) { return '<div class="stat"><div class="k">' + k + '</div><div class="v num">' + v + '</div>' + (d ? '<div class="d">' + d + '</div>' : '') + '</div>'; }
+
+  function ovB() {
+    var t = today(), n = activeCount();
+    var rows = devices.map(function (d) {
+      var on = d.status === 'active';
+      return '<li class="b-row"><span class="avatar c' + d.color + '" aria-hidden="true">' + esc(d.name.replace(/[^A-Z0-9]/g, '').slice(0, 2) || d.name.slice(0, 2)) + '</span>' +
+        '<div style="min-width:0"><div class="b-name">' + esc(d.name) + presence(d) + '</div>' +
+        '<div class="b-what">' + (on ? 'Using ' : 'Last used ') + esc(d.tool) + ' on <b>' + esc(d.project) + '</b></div>' +
+        '<div class="b-sess" title="' + esc(d.session) + '">“' + esc(trunc(d.session)) + '”</div>' +
+        '<div class="b-meta"><span>' + (on ? 'Active ' : 'Idle since ') + d.ago + '</span>' + acctBadge(d) + '</div></div></li>';
+    }).join('');
+    return '<div class="phead"><h1 id="h1" tabindex="-1">Right now</h1><p class="lede"><b>' + n + ' of ' + devices.length + ' computers</b> are using AI. Claude has <b>' + (100 - LIM.h5) + '% of its 5-hour limit left</b>.</p><div>' + srcBadge('live', stale()) + '</div></div>' +
+      '<section class="card" aria-labelledby="hB1"><h2 id="hB1">Who is on</h2><ul class="b-people" style="margin-top:6px">' + rows + '</ul></section>' +
+      '<section class="card" aria-labelledby="hB2"><div class="ph" style="margin:0"><h2 id="hB2">Claude limit</h2><span class="badge accent">' + LIM.plan + '</span></div>' +
+        '<div class="rings">' + ring(LIM.h5, '5-hour window', LIM.h5r) + ring(LIM.wk, 'This week', LIM.wkr) + '</div>' +
+        '<p class="src-line">' + (stale() ? srcBadge(0, true) : '<span class="badge live">live</span>') + '<span>' + LIM.acct + ' · updated ' + LIM.updated + '</span></p>' +
+        '<p class="src-line"><span>' + LIM.other.acct + ' (' + LIM.other.plan + '): ' + LIM.other.h5 + '% of 5-hour used</span>' + srcBadge('est') + '</p></section>' +
+      '<section class="card" aria-labelledby="hB3"><h2 id="hB3">Who used this 5-hour window</h2><div style="margin-top:14px">' + shareBlock() + '</div></section>' +
+      '<div class="b-two"><section class="card" aria-labelledby="hB4"><h2 id="hB4">Today</h2><div class="stats" style="margin-top:12px">' +
+        stat('Tokens', fmtTok(t.tok)) + stat('Estimated cost', fmtUsd(t.cost)) + '</div><p class="note">' + t.sessions + ' sessions across 4 projects.</p></section>' +
+        '<section class="card" aria-labelledby="hB5"><h2 id="hB5">Codex</h2><ul class="plain-list"><li><span>5-hour</span><span><b class="num">' + LIM.codex.h5 + '%</b> used</span></li><li><span>This week</span><span><b class="num">' + LIM.codex.wk + '%</b> used</span></li></ul><p class="note">From Codex logs · ' + LIM.codex.h5r + '</p></section></div>';
+  }
+
+  function ovC() {
+    var t = today(), n = activeCount();
+    var tiles = devices.map(function (d) {
+      var on = d.status === 'active';
+      return '<article class="ctile ' + (on ? 't' + d.tint : 'idle') + '" aria-label="' + esc(d.name) + ', ' + (on ? 'active' : 'idle') + '">' +
+        '<div class="ct-top"><span class="ct-emoji" aria-hidden="true">' + d.emoji + '</span><div><h3>' + esc(d.name) + '</h3><span class="who">' + (d.owner ? 'owner · ' : '') + esc(d.os) + '</span></div>' + presence(d) + '</div>' +
+        '<p class="ct-what">' + (on ? '' : 'Last: ') + esc(d.tool) + ' on <b>' + esc(d.project) + '</b></p>' +
+        '<p class="ct-sess" title="' + esc(d.session) + '">“' + esc(trunc(d.session)) + '”</p>' +
+        '<div class="ct-foot"><span>' + (on ? '⏱️ ' : '💤 ') + d.ago + '</span>' + acctBadge(d) + '</div></article>';
+    }).join('');
+    return '<div class="phead"><p class="c-wave">Good afternoon 👋</p><h1 id="h1" tabindex="-1">' + n + ' computers are busy right now</h1><p class="sub"><span aria-hidden="true">⏳ </span><b style="color:var(--fg)">' + (100 - LIM.h5) + '% of the 5-hour limit left</b> · refills in 1h 48m</p><div>' + srcBadge('live', stale()) + '</div></div>' +
+      '<div class="c-bento">' +
+      '<section class="c-devs" aria-label="Devices">' + tiles + '</section>' +
+      '<section class="tile c-limits" aria-labelledby="hC1"><div class="ph"><h2 id="hC1"><span aria-hidden="true">⏳ </span>Claude limits</h2><span class="badge accent">' + LIM.plan + '</span></div>' +
+        '<div style="display:grid;gap:12px">' + meter('5-hour window', LIM.h5, LIM.h5r.replace('resets', 'back to full')) + meter('This week', LIM.wk, LIM.wkr.replace('resets', 'refills')) + '</div>' +
+        '<p class="src-line">' + (stale() ? srcBadge(0, true) : '<span class="badge live">🟢 live</span>') + '<span>' + LIM.acct + ' · ' + LIM.updated + '</span></p>' +
+        '<p class="src-line"><span>' + LIM.other.acct + ' · ' + LIM.other.h5 + '% of 5-hour</span>' + srcBadge('est') + '</p></section>' +
+      '<section class="tile c-share" aria-labelledby="hC2"><h2 id="hC2"><span aria-hidden="true">🍰 </span>Who ate this window</h2><div style="margin-top:12px">' + shareBlock() + '</div></section>' +
+      '<section class="tile c-today" aria-labelledby="hC3"><h2 id="hC3"><span aria-hidden="true">📊 </span>Today so far</h2><div class="stats" style="margin-top:12px">' +
+        stat('Tokens', fmtTok(t.tok), t.sessions + ' sessions') + stat('About', fmtUsd(t.cost), 'if paid by API') + '</div></section>' +
+      '<section class="tile c-codex" aria-labelledby="hC4"><div class="ph"><h2 id="hC4"><span aria-hidden="true">🤖 </span>Codex</h2><span class="badge plain">from logs</span></div>' +
+        '<div class="codex-grid">' + meter('5-hour', LIM.codex.h5, LIM.codex.h5r, true) + meter('Week', LIM.codex.wk, LIM.codex.wkr, true) + '</div></section>' +
+      '</div>';
+  }
+
+  /* ---------------- USAGE ---------------- */
+  function rangeDays() { var n = S.range === '7d' ? 7 : S.range === '90d' ? 90 : 30; return DAYS.slice(DAYS.length - n); }
+  function keyOf(c) { return S.group === 'device' ? c.dev : S.group === 'tool' ? c.tool : c.model; }
+  function usage() {
+    var head = S.style === 'b' ? '<div class="phead"><h1 id="h1" tabindex="-1">Usage</h1><p class="lede">How much the household used, and on what.</p></div>'
+      : S.style === 'c' ? '<div class="phead"><p class="c-wave">Usage 📈</p><h1 id="h1" tabindex="-1">Where the tokens went</h1></div>'
+      : pageHead('Usage', 'Tokens and estimated cost per day');
+    var seg = function (name, opts, cur) {
+      return '<div class="seg" role="group" aria-label="' + name + '">' + opts.map(function (o) {
+        return '<button type="button" data-' + name.toLowerCase().replace(/\s/g, '') + '="' + o[0] + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>';
+      }).join('') + '</div>';
+    };
+    var controls = '<div class="controls" style="margin-bottom:var(--sp-4)"><span class="lbl" id="rl">Range</span>' +
+      seg('Range', [['7d', '7d'], ['30d', '30d'], ['90d', '90d']], S.range) + '<span class="lbl">Group by</span>' +
+      seg('Group', [['device', 'Device'], ['tool', 'Tool'], ['model', 'Model']], S.group) + '</div>';
+    if (S.state === 'loading') return head + controls + skel('usage');
+    if (S.state === 'empty') return head + controls + emptyState('usage');
+    if (S.state === 'error') {
+      var box0 = S.style === 'a' ? 'panel' : S.style === 'b' ? 'card' : 'tile';
+      return head + controls + '<div class="' + box0 + '"><div class="empty"><h2>Couldn\'t load usage</h2><p class="muted">Your server did not answer (timeout after 10 s). Nothing is lost: agents keep their batches and resend.</p><button type="button" class="btn primary" data-action="retry">Try again</button></div></div>';
+    }
+    var days = rangeDays(), tot = 0, cost = 0, logged = 0, agg = {}, best = { t: 0 };
+    days.forEach(function (d) {
+      var dt = 0;
+      d.rows.forEach(function (x) {
+        var c = x.c, k = c.tool + '|' + c.prov + '|' + c.model;
+        agg[k] = agg[k] || { c: c, t: 0, cost: 0 };
+        agg[k].t += x.t; agg[k].cost += x.t / 1e6 * c.p;
+        tot += x.t; dt += x.t; cost += x.t / 1e6 * c.p; if (c.src === 'log') logged += x.t / 1e6 * c.p;
+      });
+      if (dt > best.t) best = { t: dt, label: d.label };
+    });
+    var srcLabel = { litellm: '<span class="src muted">LiteLLM price</span>', log: '<span class="src" style="color:var(--active)">logged</span>', local: '<span class="src muted">local · $0</span>' };
+    var rows = Object.keys(agg).map(function (k) { return agg[k]; }).sort(function (a, b) { return b.t - a.t; }).map(function (a) {
+      return '<tr><td class="t-tool">' + a.c.tool + '</td><td class="t-prov" data-l="via">' + a.c.prov + '</td><td class="t-model model">' + a.c.model + '</td>' +
+        '<td class="r num" data-l="">' + fmtTok(a.t) + '</td><td class="r num">' + fmtUsd(a.cost) + '</td><td class="r">' + srcLabel[a.c.src] + '</td></tr>';
+    }).join('');
+    var scale = S.range === '7d' ? 0.24 : S.range === '90d' ? 2.7 : 1;
+    var projs = PROJECTS.map(function (p) {
+      return '<li><span class="pf">' + esc(p.f) + '</span><span class="pv num">' + fmtTok(p.tok * scale) + '</span><span class="pt" title="' + esc(p.t) + '">' + esc(trunc(p.t)) + ' <span aria-hidden="true">·</span> ' + esc(p.d) + '</span></li>';
+    }).join('');
+    var box = S.style === 'a' ? 'panel' : S.style === 'b' ? 'card' : 'tile';
+    var legend = '<ul class="legend" aria-label="Series">' + KEYS[S.group].map(function (k, i) { return '<li><span class="sw c' + (i + 1) + '" aria-hidden="true"></span>' + esc(k) + '</li>'; }).join('') + '</ul>';
+    return head + banner() + controls +
+      '<div class="u-grid">' +
+      '<section class="' + box + ' span" aria-labelledby="hU0"><h2 id="hU0" class="sr">Totals</h2><div class="stats four">' +
+        stat('Tokens', fmtTok(tot), 'last ' + S.range) + stat('Est. cost', fmtUsd(cost), 'API-equivalent') + stat('Logged cost', fmtUsd(logged), 'OpenRouter') + stat('Busiest day', best.label, fmtTok(best.t) + ' tokens') + '</div></section>' +
+      '<section class="' + box + ' span" aria-labelledby="hU1"><div class="ph" style="margin:0"><h2 id="hU1">Tokens per day, by ' + S.group + '</h2></div>' + legend +
+        '<div class="chartbox" id="chart"></div></section>' +
+      '<section class="' + box + '" aria-labelledby="hU2"><div class="ph"><h2 id="hU2">Tool × provider × model</h2></div>' +
+        '<table class="tbl"><thead><tr><th>Tool</th><th>Provider</th><th>Model</th><th class="r">Tokens</th><th class="r">Cost</th><th class="r">Source</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<p class="note">Cost: "logged" comes from the tool\'s own log; otherwise tokens × LiteLLM price (subscription users don\'t pay this, it shows API-equivalent value).</p></section>' +
+      '<section class="' + box + '" aria-labelledby="hU3"><div class="ph"><h2 id="hU3">Top projects and sessions</h2></div><ul class="proj">' + projs + '</ul></section>' +
+      '</div>';
+  }
+  function niceMax(v) { var p = Math.pow(10, Math.floor(Math.log10(v))); var m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+  function drawChart() {
+    var box = $('#chart'); if (!box) return;
+    var W = Math.max(260, box.clientWidth), H = S.style === 'a' ? 200 : 230;
+    var days = rangeDays(), keys = KEYS[S.group];
+    var stacks = days.map(function (d) {
+      var v = keys.map(function () { return 0; });
+      d.rows.forEach(function (x) { v[keys.indexOf(keyOf(x.c))] += x.t; });
+      return v;
+    });
+    var max = niceMax(Math.max.apply(null, stacks.map(function (v) { return v.reduce(function (a, b) { return a + b; }, 0); })));
+    var pl = 40, pr = 4, pt = 8, pb = 24, cw = W - pl - pr, ch = H - pt - pb, n = days.length, step = cw / n;
+    var bw = Math.max(1.5, step * (n > 60 ? 0.72 : 0.62)), rx = S.style === 'c' ? Math.min(3, bw / 2) : S.style === 'b' ? Math.min(2, bw / 2) : 0;
+    var g = '';
+    for (var i = 0; i <= 4; i++) {
+      var y = pt + ch - ch * i / 4;
+      g += '<line class="gl" x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '"/>' +
+        '<text class="ax" x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + (i ? fmtTok(max * i / 4) : '0') + '</text>';
+    }
+    var every = Math.ceil(n / (W < 520 ? 4 : 7));
+    var bars = '';
+    stacks.forEach(function (v, di) {
+      var x = pl + di * step + (step - bw) / 2, yb = pt + ch, total = 0;
+      var parts = [];
+      v.forEach(function (t, ki) {
+        total += t; if (!t) return;
+        var h = ch * t / max; yb -= h;
+        bars += '<rect class="f' + (ki + 1) + '" x="' + x.toFixed(1) + '" y="' + yb.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, h - (n <= 30 ? 0.8 : 0)).toFixed(1) + '" rx="' + rx + '"/>';
+        parts.push(keys[ki] + ' ' + fmtTok(t));
+      });
+      bars += '<rect x="' + (pl + di * step).toFixed(1) + '" y="' + pt + '" width="' + step.toFixed(1) + '" height="' + ch + '" fill="transparent"><title>' + esc(days[di].label + ': ' + fmtTok(total) + ' tokens. ' + parts.join(', ')) + '</title></rect>';
+      if ((n - 1 - di) % every === 0) bars += '<text class="ax" x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + days[di].label + '</text>';
+    });
+    var sum = stacks.map(function (v) { return v.reduce(function (a, b) { return a + b; }, 0); });
+    box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Stacked daily bar chart, ' + n + ' days, grouped by ' + S.group + '. Peak ' + fmtTok(Math.max.apply(null, sum)) + ' tokens. Exact numbers are in the table below.">' + g + bars + '</svg>';
+  }
+
+  /* ---------------- DEVICES ---------------- */
+  function devicesScreen() {
+    var add = '<button type="button" class="btn primary" data-action="pair">' + ICON.plus + 'Add device</button>';
+    var head = S.style === 'b' ? '<div class="phead" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px"><div><h1 id="h1" tabindex="-1">Devices</h1><p class="lede">Computers that report to this dashboard.</p></div>' + add + '</div>'
+      : S.style === 'c' ? '<div class="phead" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px"><div><p class="c-wave">Devices 🏠</p><h1 id="h1" tabindex="-1">Your household</h1></div>' + add + '</div>'
+      : pageHead('Devices', devices.length + ' paired · 2 accounts', add);
+    if (S.state === 'loading') return head + skel('devices');
+    if (S.state === 'empty' || devices.length === 0) return head + emptyState('devices');
+    var groups = {};
+    devices.forEach(function (d) { (groups[d.account] = groups[d.account] || []).push(d); });
+    var html = Object.keys(groups).map(function (acct) {
+      var g = groups[acct], first = g[0];
+      var h = '<div class="acct-h"><span>Claude account</span><b class="num">' + esc(acct) + '</b><span class="badge plain">' + esc(first.plan) + '</span>' + (first.otherAccount ? '<span class="badge warn"><span aria-hidden="true">⚠️</span> Different from the main account</span>' : '') + '</div>';
+      return '<section class="acct-group" aria-label="Account ' + esc(acct) + '">' + h + '<div class="dev-list">' + g.map(devRow).join('') + '</div></section>';
+    }).join('');
+    return head + banner() + html;
+  }
+  function devRow(d) {
+    var chips = function (arr, off) { return arr.length ? '<div class="chips">' + arr.map(function (t) { return '<span class="chip' + (off ? ' off' : '') + '">' + esc(t) + '</span>'; }).join('') + '</div>' : '<span class="muted">None</span>'; };
+    return '<article class="dev" aria-label="' + esc(d.name) + '">' +
+      '<div class="dev-top">' + (S.style === 'c' ? '<span class="ct-emoji" aria-hidden="true" style="background:var(--surface-2)">' + d.emoji + '</span>' : '') +
+      '<span class="name-edit"><input value="' + esc(d.name) + '" aria-label="Device name (click to rename)" maxlength="32" data-rename="' + d.id + '">' + ICON.pencil + '</span>' +
+      presence(d) + '<span class="saved" id="saved-' + d.id + '" aria-live="polite"></span>' +
+      '<button type="button" class="btn danger" data-revoke="' + d.id + '">Revoke</button></div>' +
+      '<dl class="dl">' +
+        '<div><dt>OS</dt><dd>' + esc(d.os) + '</dd></div>' +
+        '<div><dt>Agent</dt><dd class="num">' + d.agent + (d.update ? ' <span class="badge accent">' + d.update + ' available</span>' : '') + '</dd></div>' +
+        '<div><dt>Last seen</dt><dd>' + d.lastSeen + '</dd></div>' +
+        '<div><dt>Account</dt><dd class="num">' + esc(d.account) + (d.otherAccount ? ' <span aria-hidden="true">⚠️</span>' : '') + '</dd></div>' +
+        '<div class="wide"><dt>Tools reported</dt><dd>' + chips(d.tools) + '</dd></div>' +
+        '<div class="wide"><dt>Opt-outs (not sent)</dt><dd>' + chips(d.optouts, true) + '</dd></div>' +
+      '</dl></article>';
+  }
+
+  /* ---------------- WIDGET ---------------- */
+  function widget(style, state) {
+    var attrs = ' data-style="' + style + '"' + (style === 'a' ? ' data-mode="' + S.mode + '"' : '');
+    var inner;
+    if (state === 'error') {
+      inner = '<div class="wd-h"><span>token-diary</span><span class="badge err">offline</span></div><div class="wd-off"><b>Can\'t reach server</b><span class="muted">Last data 14 min ago<br>5h ' + LIM.h5 + '% · week ' + LIM.wk + '%</span></div>';
+    } else if (state === 'empty') {
+      inner = '<div class="wd-h"><span>token-diary</span></div><div class="wd-off"><b style="color:var(--fg)">No devices yet</b><span class="muted">Pair a PC from the dashboard.</span></div>';
+    } else if (state === 'loading') {
+      inner = '<div class="wd-h"><span>token-diary</span></div><div style="display:grid;gap:8px" aria-busy="true"><div class="sk" style="height:12px;width:70%"></div><div class="sk" style="height:12px;width:60%"></div><div class="sk" style="height:12px;width:50%"></div><div class="sk" style="height:28px;width:100%;margin-top:12px"></div></div>';
+    } else {
+      var prevStyle = S.style; S.style = style; // presence() reads S.style for emoji vs dot
+      var devs = DEVICES.map(function (d) {
+        return '<div class="wd-dev"><span class="n">' + esc(d.name) + '</span><span class="w">' + (d.status === 'active' ? esc(d.tool) : d.ago) + '</span>' + presence(d) + '</div>';
+      }).join('');
+      S.style = prevStyle;
+      var lim = function (k, p, r) {
+        return '<div class="wd-lim' + (p >= 80 ? ' meter is-warn' : '') + '"><div class="k">' + k + '</div><div class="v">' + p + '%</div>' +
+          '<div class="m-track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '" aria-label="' + k + ' ' + p + '% used"><div class="m-fill" style="width:' + p + '%"></div></div><div class="r">' + r + '</div></div>';
+      };
+      inner = '<div class="wd-h"><span>' + (style === 'c' ? '🏠 ' : '') + 'token-diary</span><span class="badge live">live</span></div><div class="wd-devs">' + devs + '</div>' +
+        '<div class="wd-lims">' + lim('Claude 5h', LIM.h5, 'in 1h 48m') + lim('Weekly', LIM.wk, 'Mon 09:00') + '</div>';
+    }
+    return '<div class="wd"' + attrs + ' role="region" aria-label="Widget preview, style ' + style.toUpperCase() + '">' + inner + '</div>';
+  }
+  function widgetScreen() {
+    var head = pageHead(S.style === 'c' ? 'Widget 🧩' : 'Widget', '/widget · about 300 × 200 · read-only widget key · no navigation');
+    var cur = S.state;
+    return head +
+      '<div class="desk" role="img" aria-label="Fake desktop with the widget pinned in the top-right corner"><div class="desk-icons" aria-hidden="true"><span></span><span></span><span></span></div>' +
+      widget(S.style, cur) +
+      '<span class="desk-note">Pinned browser window or Rainmeter skin</span>' +
+      '<div class="desk-bar" aria-hidden="true"><div class="apps"><span></span><span></span><span></span><span></span></div><span>14:32</span></div></div>' +
+      '<h2 style="margin:var(--sp-5) 0 var(--sp-3);font-size:var(--fs-lg)">All three styles</h2>' +
+      '<div class="wd-row">' + ['a', 'b', 'c'].map(function (s) { return '<div>' + widget(s, cur) + '<p class="wd-cap">Style ' + s.toUpperCase() + '</p></div>'; }).join('') + '</div>' +
+      '<p class="note" style="margin-top:var(--sp-3)">Use the State menu to see the widget offline, empty or loading.</p>';
+  }
+
+  /* ---------------- shell + render ---------------- */
+  var NAV = [['overview', 'Overview', '📍', 'G O'], ['usage', 'Usage', '📈', 'G U'], ['devices', 'Devices', '🖥️', 'G D'], ['widget', 'Widget', '🧩', 'G W']];
+  function shell(content) {
+    var nav = NAV.map(function (n) {
+      return '<a href="#" data-go="' + n[0] + '"' + (S.screen === n[0] ? ' aria-current="page"' : '') + '><span>' + (S.style === 'c' ? '<span class="ic" aria-hidden="true">' + n[2] + '</span> ' : '') + n[1] + '</span><span class="kbd" aria-hidden="true">' + n[3] + '</span></a>';
+    }).join('');
+    var brand = '<span class="brand"><span class="brand-mark" aria-hidden="true">' + (S.style === 'c' ? '📒' : 'td') + '</span>token-diary</span>';
+    var right = S.style === 'a' ? '<span class="muted num" style="font-size:var(--fs-xs)">household</span>' : S.style === 'b' ? '<span class="muted" style="font-size:var(--fs-sm)">Home</span>' : '<span class="badge accent">🏠 Our house</span>';
+    return '<header class="top"><div class="top-row">' + brand + right + '</div><nav class="appnav" aria-label="Main">' + nav + '</nav>' +
+      '<div class="side-foot"><span class="muted">Signed in · shared password</span><span class="num">owner@example.com</span><span class="muted num">Worker v0.3.1 · D1</span></div></header>' +
+      '<main id="main" class="wrap" tabindex="-1">' + content + '</main>';
+  }
+  function render() {
+    var root = document.documentElement;
+    root.setAttribute('data-style', S.style);
+    if (S.style === 'a') root.setAttribute('data-mode', S.mode); else root.removeAttribute('data-mode');
+    var body = S.screen === 'usage' ? usage() : S.screen === 'devices' ? devicesScreen() : S.screen === 'widget' ? widgetScreen() : overview();
+    $('#app').innerHTML = shell(body);
+    drawChart();
+    syncSwitcher();
+    if (lastScreen !== null && lastScreen !== S.screen) { var h1 = $('#h1'); if (h1) h1.focus({ preventScroll: true }); }
+    lastScreen = S.screen;
+    measureBar();
+  }
+  function syncSwitcher() {
+    $$('[data-mk-style]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mkStyle === S.style)); });
+    $$('[data-mk-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mkMode === S.mode)); });
+    $$('[data-mk-screen]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mkScreen === S.screen)); });
+    $('#mk-mode-g').classList.toggle('mk-hide', S.style !== 'a');
+    $('#mk-state').value = S.state;
+  }
+  function measureBar() { document.documentElement.style.setProperty('--mk-h', $('#mk').offsetHeight + 'px'); document.body.style.paddingTop = $('#mk').offsetHeight + 'px'; }
+
+  /* ---------------- toast ---------------- */
+  var toastT;
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2600); }
+
+  /* ---------------- pair dialog ---------------- */
+  var pairTimer = null, pairLeft = 600;
+  function pairCmd() { return 'token-diary setup --server https://token-diary.you.workers.dev --code 482913 --name "' + ($('#pair-name').value.trim() || 'PC2') + '"'; }
+  function pairTick() {
+    var m = Math.floor(pairLeft / 60), s = pairLeft % 60;
+    $('#pair-time').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    $('#pair-bar').style.width = (pairLeft / 600 * 100) + '%';
+    var expired = pairLeft <= 0;
+    $('#pair-left').textContent = expired ? 'expired' : 'left';
+    $('#pair-code').style.opacity = expired ? '0.45' : '';
+    $('#pair-new').hidden = !expired;
+    if (expired) { clearInterval(pairTimer); pairTimer = null; }
+    else pairLeft--;
+  }
+  function openPair() {
+    pairLeft = 600; $('#pair-name').value = 'PC' + (devices.filter(function (d) { return /^PC\d+$/.test(d.name); }).length + 1);
+    validateName(); $('#pair-cmd').textContent = pairCmd();
+    clearInterval(pairTimer); pairTick(); pairTimer = setInterval(pairTick, 1000);
+    $('#pair').showModal();
+  }
+  function validateName() {
+    var v = $('#pair-name').value.trim(), bad = v.length < 1 || v.length > 32;
+    $('#pair-name').setAttribute('aria-invalid', String(bad));
+    $('#pair-name-err').hidden = !bad;
+    return !bad;
+  }
+  $('#pair').addEventListener('close', function () { clearInterval(pairTimer); pairTimer = null; });
+  $('#pair-name').addEventListener('input', function () { validateName(); $('#pair-cmd').textContent = pairCmd(); });
+  $('#pair-new').addEventListener('click', function () { pairLeft = 600; clearInterval(pairTimer); pairTick(); pairTimer = setInterval(pairTick, 1000); toast('New code issued. The old one no longer works.'); });
+  $('#pair-copy').addEventListener('click', function () {
+    if (!validateName()) { $('#pair-name').focus(); return; }
+    var text = pairCmd();
+    var done = function () { $('#pair-copy').textContent = 'Copied'; toast('Command copied'); setTimeout(function () { $('#pair-copy').textContent = 'Copy'; }, 1800); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents($('#pair-cmd'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) done(); else toast('Press Ctrl+C to copy the selected command');
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  });
+
+  /* ---------------- revoke dialog ---------------- */
+  var revokeId = null;
+  $('#revoke').addEventListener('close', function () {
+    if ($('#revoke').returnValue === 'confirm' && revokeId) {
+      var d = devices.filter(function (x) { return x.id === revokeId; })[0];
+      devices = devices.filter(function (x) { return x.id !== revokeId; });
+      render(); toast((d ? d.name : 'Device') + ' revoked');
+    }
+    revokeId = null;
+  });
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button, a'); if (!t) return;
+    var ds = t.dataset;
+    if (ds.mkStyle) go({ style: ds.mkStyle });
+    else if (ds.mkMode) go({ mode: ds.mkMode });
+    else if (ds.mkScreen) go({ screen: ds.mkScreen });
+    else if (ds.go) { e.preventDefault(); go({ screen: ds.go }); }
+    else if (ds.range) go({ range: ds.range });
+    else if (ds.group) go({ group: ds.group });
+    else if (ds.revoke) { revokeId = ds.revoke; var d = devices.filter(function (x) { return x.id === revokeId; })[0]; $('#revoke-name').textContent = d ? d.name : ''; $('#revoke').returnValue = ''; $('#revoke').showModal(); }
+    else if (ds.action === 'pair') openPair();
+    else if (ds.action === 'retry') { go({ state: 'live' }); toast('Connected. Data is current.'); }
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.id === 'mk-state') go({ state: el.value });
+    else if (el.dataset && el.dataset.rename) {
+      var v = el.value.trim(), d = devices.filter(function (x) { return x.id === el.dataset.rename; })[0];
+      var msg = $('#saved-' + el.dataset.rename);
+      if (!v || v.length > 32) { el.value = d.name; msg.style.color = 'var(--danger)'; msg.textContent = 'Name needs 1 to 32 characters'; return; }
+      d.name = v; msg.style.color = ''; msg.textContent = 'Saved';
+      setTimeout(function () { msg.textContent = ''; }, 2000);
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.dataset && e.target.dataset.rename && e.key === 'Enter') e.target.blur();
+  });
+  window.addEventListener('hashchange', function () { readHash(); render(); });
+  var rz;
+  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { drawChart(); measureBar(); }, 120); });
+
+  readHash();
+  render();
+})();
+</script>
+</body>
+</html>
