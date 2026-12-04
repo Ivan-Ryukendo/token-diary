@@ -16,7 +16,7 @@ dist/
 target/
 
 # symlink to .agents/skills (git on Windows copies it)
-.claude/skills/psgs
+.claude/skills/
 
 # personal notes (never published)
 docs/private/

@@ -1,6 +1,6 @@
 # Task 04: Verify provider log formats + build fixtures (2026-12-04)
 
-Branch `feat/04-provider-formats` from `main`. Status: planning.
+Branch `feat/04-provider-formats` from `feat/03-mockups` (main lacks the locked design; user merges in order). Status: approved (user, 2026-12-04, "Go").
 Rules: `docs/ARCHITECTURE-ESSENTIALS.md` and `docs/TEAM.md` hard stops apply.
 
 ## Decisions (user, 2026-12-04)
@@ -9,8 +9,7 @@ Rules: `docs/ARCHITECTURE-ESSENTIALS.md` and `docs/TEAM.md` hard stops apply.
 3. Record per event: tool, model provider, model, tokens (input/output/cache read/cache write/reasoning), cost if logged, session id, project, first prompt (→ 60-char title on agent), timestamp, stable source id for dedupe.
 4. Also confirm: the Claude account ID/email location, the undocumented Claude usage endpoint (URL, headers, response shape, plan field), Codex rate-limit fields.
 
-## Open questions (grill before approval)
-- May the user produce one redacted sample per installed tool from their own machine (the user runs a redaction command; agents never read real home dirs)? Or synthetic fixtures only?
+5. Synthetic fixtures only for now (user, 2026-12-04, Q38). Redacted real samples are deferred: when needed, the orchestrator gives the user a redaction command to run themselves and the user checks the output before it enters the repo. Agents still never read real home dirs (hard stop), so they cannot do this step for the user.
 
 ## Phases
 | Phase | Goal | Sides | Shippable alone? |

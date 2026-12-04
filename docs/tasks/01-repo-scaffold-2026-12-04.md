@@ -1,6 +1,6 @@
 # Task 01: Repo scaffold + CI (2026-12-04)
 
-Branch `feat/01-repo-scaffold` from `main`. Status: planning.
+Branch `feat/01-repo-scaffold` from `main`. Status: approved (user, 2026-12-04, Wave 0 "Go"). Branch from the previous Wave 0 branch.
 Rules: `docs/ARCHITECTURE-ESSENTIALS.md` and `docs/TEAM.md` hard stops apply.
 
 ## Decisions (user, 2026-12-04)
@@ -9,9 +9,12 @@ Rules: `docs/ARCHITECTURE-ESSENTIALS.md` and `docs/TEAM.md` hard stops apply.
 3. Tests: Vitest + `@cloudflare/vitest-pool-workers`; `cargo test`.
 4. Every dependency: latest release ≥ 7 days old, exact pin, shown to the user before install (hard rule).
 
-## Open questions (grill before approval)
-- TS lint tool: Biome (one fast tool, recommended) or ESLint?
-- Rust toolchain: 1.88 installed. Pin a newer stable in `rust-toolchain.toml`?
+5. TS lint + format: Biome (user, 2026-12-04, Q39).
+6. Rust toolchain pinned to 1.100.1 in `rust-toolchain.toml`; rustup downloads it on first build (user, 2026-12-04, Q40).
+
+## Proposed dependencies (exact pins, newest release published on or before 2026-11-27; awaiting user yes)
+server (dev unless noted): hono 4.13.23 (runtime) · react 19.1.10, react-dom 19.1.10 (runtime) · wrangler 4.168.0 · @cloudflare/vite-plugin 1.70.2 · @cloudflare/workers-types 5.20261125.1 · @cloudflare/vitest-pool-workers 0.23.0 · vitest 4.1.12 (pool-workers needs ^4.1; 5.x not supported yet) · typescript 7.0.2 · @biomejs/biome 2.6.9 · vite 8.4.0 · @vitejs/plugin-react 6.3.0 · @types/react 19.3.3 · @types/react-dom 19.3.0.
+agent (crates): clap 4.6.10 (derive) · serde 1.0.229 (derive) · serde_json 1.0.154 · ureq 3.5.2 · notify 9.0.0 (MSRV 1.91) · rusqlite 0.43.0 (bundled, MSRV 1.89). All build on the 1.100.1 pin. Task 01 only adds clap; the rest arrive with the task that first uses them.
 
 ## Phases
 | Phase | Goal | Sides | Shippable alone? |
