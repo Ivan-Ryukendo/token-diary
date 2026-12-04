@@ -18,7 +18,7 @@ When things happen. Scope is in PRD; tasks are in TASKS.
 | 4 | Release: cargo-dist + Deploy button, visual README + SECURITY.md, `psgs audit` | 2 + 3 |
 
 ## Git and deploy cycle
-`feat/<NN-slug>` from `main` → local commits at each passing gate → user approves push/PR → user merges to `main` → release tag (user) → cargo-dist. Owner deploy via `docs/DEPLOY.md`, always asked.
+Per task: local `feat/<NN-slug>` branches. On GitHub: one combined branch + one PR per wave (user, 2026-12-04) → local commits at each passing gate → user approves push/PR → user merges to `main` → release tag (user) → cargo-dist. Owner deploy via `docs/DEPLOY.md`, always asked.
 
 ## Risks
 | Risk | Watch for | Plan |
