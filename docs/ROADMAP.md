@@ -6,7 +6,7 @@ When things happen. Scope is in PRD; tasks are in TASKS.
 | Phase | Goal | Gate to leave it | Target date |
 |---|---|---|---|
 | P1 | v1: household tracker for 5 tools, live presence, limits, Rainmeter widget, visual README | `prd/4-acceptance.md` all pass + audit | none (user, 2026-12-04) |
-| P2 | claude.ai web via extension, viewer logins, Übersicht + KDE widgets, title toggle, more tools | TBD | none |
+| P2 | claude.ai web via extension, viewer logins, Übersicht + KDE widgets, title toggle, more tools, optional project landing page (Q41: not in v1; the README is the landing page) | TBD | none |
 
 ## Waves (P1)
 | Wave | Contains | Depends on |
@@ -18,7 +18,7 @@ When things happen. Scope is in PRD; tasks are in TASKS.
 | 4 | Release: cargo-dist + Deploy button, visual README + SECURITY.md, `psgs audit` | 2 + 3 |
 
 ## Git and deploy cycle
-`feat/<NN-slug>` from `main` → local commits at each passing gate → user approves push/PR → user merges to `main` → release tag (user) → cargo-dist. Owner deploy via `docs/DEPLOY.md`, always asked.
+Per task: local `feat/<NN-slug>` branches. On GitHub: one combined branch + one PR per wave (user, 2026-12-04) → local commits at each passing gate → user approves push/PR → user merges to `main` → release tag (user) → cargo-dist. Owner deploy via `docs/DEPLOY.md`, always asked.
 
 ## Risks
 | Risk | Watch for | Plan |

@@ -33,8 +33,9 @@ Cross-side task: backend part first, then frontend. Never both in one pass.
 ## Non-negotiable rules
 - Privacy: the agent never sends OAuth tokens, API keys, cookies or full prompt text. It sends only counts, model/provider IDs, project folder name, a session title (first ~60 chars of the first prompt, truncated on the agent), the device name, and the account ID + email.
 - Per-device opt-out (tools, model providers) is applied on the agent, before anything is sent.
-- One deployment = one household. No telemetry or calls to any project-owned service. The only outbound calls are: agent → own Worker, agent → Anthropic usage endpoint (≤ every 5 min), Worker → LiteLLM price JSON (cron, cached).
-- Every API route is authenticated: ingest = device token; dashboard = session cookie; widget = read-only widget key. Default deny. Checks happen in the Worker, never only in the UI.
+- One deployment = one household or team. No telemetry or calls to any project-owned service. The only outbound calls are: agent → own Worker, agent → Anthropic usage endpoint (≤ every 5 min), Worker → LiteLLM price JSON (cron, cached).
+- Authorization is server-side per response: admin sees all. A member sees their own details, plus others' only in transparent mode. Private mode returns aggregates/presence only. `show_titles=false` strips titles everywhere.
+- Every API route is authenticated: ingest = device token; dashboard = user session cookie (admin/member, PBKDF2 passwords, invites); widget = read-only widget key. Default deny. Checks happen in the Worker, never only in the UI.
 - Device tokens, widget keys and pairing codes are random and stored only as SHA-256 hashes. Pairing codes expire in 10 min and work once.
 - All SQL is parameterized (D1 `prepare().bind()`). There is no string-built SQL.
 - Ingest validates every field (types, lengths, ranges), caps batch size, and is idempotent via a unique dedupe key.

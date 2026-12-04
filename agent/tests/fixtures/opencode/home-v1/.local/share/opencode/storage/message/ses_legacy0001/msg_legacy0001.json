@@ -1,0 +1,12 @@
+{
+  "id": "msg_legacy0001",
+  "sessionID": "ses_legacy0001",
+  "role": "assistant",
+  "time": { "created": 1765000000000, "completed": 1765000004000 },
+  "modelID": "deepseek/deepseek-x-example",
+  "providerID": "openrouter",
+  "path": { "cwd": "/home/alex/demo-app", "root": "/home/alex/demo-app" },
+  "cost": 0.0021,
+  "tokens": { "total": 1585, "input": 1200, "output": 85, "reasoning": 0, "cache": { "read": 300, "write": 0 } },
+  "finish": "stop"
+}
