@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "psgs": {
+      "commit": "3812b12e322d708cb66e8d3b8b4f6f05cf3b52df",
+      "computedHash": "16ef48ac71587b988f17836d6dc7801293a44d8efd4b56d5c8296543bb86a194",
+      "skillPath": "skills/psgs/SKILL.md",
+      "source": "Ivan-Ryukendo/psgs",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
